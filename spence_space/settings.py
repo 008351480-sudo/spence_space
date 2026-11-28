@@ -46,6 +46,8 @@ INSTALLED_APPS = [
     'recipes',
     'grocery',
     'fridge',
+    'receipt_scanner',
+
 ]
 
 MIDDLEWARE = [

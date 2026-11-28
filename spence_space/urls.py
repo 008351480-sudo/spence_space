@@ -41,6 +41,7 @@ urlpatterns = [
     ),
 
     path("grocery/", include("grocery.urls")),
+    path("receipt-scanner/", include("receipt_scanner.urls")),
 
     # The fridge app goes first so "/" is My Fridges instead of the old home page.
     path("", include("fridge.urls")),
