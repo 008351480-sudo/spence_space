@@ -1,4 +1,3 @@
-
 from django.urls import path
 from . import views
 
@@ -20,8 +19,4 @@ urlpatterns = [
     path("ingredients/<int:ingredient_id>/remove/", views.remove_ingredient_view, name="remove_ingredient"),
     path("barcode/read-photo/", views.read_barcode_photo_view, name="read_barcode_photo"),
     path("barcode/lookup/<str:barcode>/", views.lookup_barcode_view, name="lookup_barcode"),
-    path("discover/", views.discover_view, name="discover"),
-    path("save-recipe/", views.save_recipe_view, name="save_recipe"),
-    path("recipes/", views.my_recipes_view, name="my_recipes"),
-    path("recipes/<str:recipe_id>/add-to-grocery-list/", views.add_missing_to_grocery_view, name="add_missing_to_grocery"),
 ]

@@ -1,0 +1,37 @@
+<div class="recipe-item">
+    <div class="recipe-image-container">
+        <a href="{% url 'recipe_details' recipe.id %}" class="recipe-card">
+            {% if recipe.image_url %}
+                <img src="{{ recipe.image_url }}" alt="{{ recipe.name }}" loading="lazy">
+            {% else %}
+                <div class="recipe-image-placeholder">No Image Available</div>
+            {% endif %}
+        </a>
+        <form action="{% url 'save_recipe' %}" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="recipe_id" value="{{ recipe.id }}">
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <button type="submit" class="save-recipe-button {% if recipe.is_saved %}saved{% endif %}" aria-pressed="{{ recipe.is_saved|yesno:'true,false' }}" aria-label="{% if recipe.is_saved %}Unsave{% else %}Save{% endif %} {{ recipe.name }}">
+                {% if recipe.is_saved %}&#9829;{% else %}&#9825;{% endif %}
+            </button>
+        </form>
+    </div>
+    <a href="{% url 'recipe_details' recipe.id %}" class="recipe-card">
+        <h4>{{ recipe.name }}</h4>
+        <p>{{ recipe.cuisine|default:"Uncategorized" }}</p>
+        {% if show_match and recipe.has_ingredient_data %}
+            <p class="recipe-match">{{ recipe.have }}/{{ recipe.total }} ingredients</p>
+            <div class="ingredient-progress">
+                <div class="ingredient-progress-fill" style="width: {{ recipe.percent }}%;"></div>
+            </div>
+            <p class="recipe-match">{{ recipe.percent }}% match</p>
+        {% endif %}
+    </a>
+    {% if show_match and recipe.has_ingredient_data and recipe.have < recipe.total %}
+        <form action="{% url 'add_missing_to_grocery' recipe.id %}" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <button type="submit" class="add-missing-button">+ Grocery List</button>
+        </form>
+    {% endif %}
+</div>

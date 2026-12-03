@@ -7,7 +7,7 @@ from django.urls import path, include, reverse_lazy
 urlpatterns = [
     path("admin/", admin.site.urls),
 
-    path("discover/", include("recipes.urls")),
+    path("", include("recipes.urls")),
 
 
     # Forgot password pages (reset-password.html and new-password.html)
