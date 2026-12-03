@@ -1642,3 +1642,74 @@
         flex: 1 1 100%;
     }
 }
+.barcode-manual-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    background: #f5f8f7;
+    border: 1px solid #d5e2df;
+    border-radius: 12px;
+}
+
+.barcode-manual-entry label {
+    font-weight: 600;
+    color: #355e60;
+}
+
+.barcode-manual-entry input,
+.barcode-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #c9d6d3;
+    border-radius: 8px;
+    font: inherit;
+    box-sizing: border-box;
+    background: white;
+}
+
+.barcode-manual-entry button {
+    width: 100%;
+    padding: 12px;
+    background: #527f80;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.barcode-manual-entry button:hover {
+    background: #40696a;
+}
+
+.barcode-form .cancel-button {
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+}
+
+#scan-status {
+    overflow-wrap: anywhere;
+}
+
+#scan-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#camera {
+    width: 100%;
+    max-width: 500px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.barcode-form .photo-preview {
+    max-width: 200px;
+    max-height: 200px;
+    object-fit: contain;
+    margin: 12px auto;
+    border-radius: 8px;
+}

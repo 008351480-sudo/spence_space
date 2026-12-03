@@ -333,14 +333,32 @@ def scan_barcode_view(request, fridge_id):
 @login_required
 @require_POST
 def read_barcode_photo_view(request):
-    """Reads the barcode out of an uploaded picture (in Python, with zxing-cpp)."""
     form = BarcodePhotoForm(request.POST, request.FILES)
-    if not form.is_valid():
-        return JsonResponse({"error": "That file isn't a picture."}, status=400)
 
-    code = read_barcode_from_image(form.cleaned_data["barcode_photo"])
+    if not form.is_valid():
+        errors = form.errors.get("barcode_photo", [])
+
+        return JsonResponse({
+            "error": str(errors[0]) if errors else "Invalid barcode image."
+        }, status=400)
+
+    try:
+        photo = form.cleaned_data["barcode_photo"]
+        photo.seek(0)
+        code = read_barcode_from_image(photo)
+
+    except Exception:
+        logger.exception("Barcode image processing failed.")
+
+        return JsonResponse({
+            "error": "Unable to process the barcode image."
+        }, status=500)
+
     if not code:
-        return JsonResponse({"error": "Couldn't find a barcode in that photo. Try getting closer."}, status=404)
+        return JsonResponse({
+            "error": "No barcode found. Try a clearer photo."
+        }, status=404)
+
     return JsonResponse({"barcode": code})
 
 

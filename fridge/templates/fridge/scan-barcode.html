@@ -1,202 +1,412 @@
 {% extends "base.html" %}
-{% comment %}
-Django version of scan-barcode.html.
-Camera scanning runs in the browser. Barcode photos are read in Python
-(read_barcode_photo_view) and products are looked up in Python too
-(lookup_barcode_view). Saving goes to scan_barcode_view.
-{% endcomment %}
 
 {% block title %}Scan Barcode - Spence Space{% endblock %}
 
 {% block content %}
-        <div class="barcode-container">
+<div class="barcode-container">
+    <h2>Scan Ingredient Barcode</h2>
+    <p>Scan a product barcode to add an ingredient to {{ fridge.name }}.</p>
 
-            <h2>Scan Ingredient Barcode</h2>
+    <div class="barcode-scanner">
+        <div id="camera"></div>
+        <p id="scan-status" role="status">Position barcode here</p>
+    </div>
 
-            <p>Scan a product barcode to add an ingredient to {{ fridge.name }}.</p>
+    <button type="button" id="scan-button">Scan Barcode</button>
 
-            <div class="barcode-scanner">
-                <div id="camera"></div>
-                <p id="scan-status">Position barcode here</p>
-            </div>
+    <div class="barcode-photo-upload">
+        <label for="barcode-photo">Or upload a photo of the barcode</label>
+        <input type="file" id="barcode-photo" accept="image/*">
+    </div>
 
-            <button type="button" id="scan-button">Scan Barcode</button>
+    <div class="barcode-manual-entry">
+        <label for="manual-barcode">Enter Barcode Manually</label>
+        <input
+            type="text"
+            id="manual-barcode"
+            inputmode="numeric"
+            maxlength="14"
+            placeholder="Enter barcode number"
+            value="{{ form.barcode.value|default:'' }}"
+        >
+        <button type="button" id="lookup-button">Look Up Product</button>
+    </div>
 
-            <div class="barcode-photo-upload">
-                <label for="barcode-photo">Or upload a photo of the barcode</label>
-                <input
-                    type="file"
-                    id="barcode-photo"
-                    accept="image/*"
-                >
-            </div>
+    <h3>Ingredient Information</h3>
 
-            <h3>Ingredient Information</h3>
+    <form class="barcode-form" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
 
-            <form class="barcode-form" method="post" enctype="multipart/form-data">
-                {% csrf_token %}
+        {{ form.non_field_errors }}
 
-                <label for="ingredient">Ingredient Name</label>
-                <input
-                    type="text"
-                    id="ingredient"
-                    name="name"
-                    value="{{ form.name.value|default:'' }}"
-                    maxlength="200"
-                    required
-                >
-                {% for error in form.name.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        <label for="ingredient">Ingredient Name</label>
+        <input
+            type="text"
+            id="ingredient"
+            name="name"
+            value="{{ form.name.value|default:'' }}"
+            maxlength="200"
+            required
+        >
+        {% for error in form.name.errors %}
+        <p class="form-error">{{ error }}</p>
+        {% endfor %}
 
-                <label for="quantity">Quantity</label>
-                <input
-                    type="number"
-                    id="quantity"
-                    name="quantity"
-                    min="1"
-                    value="{{ form.quantity.value|default:'1' }}"
-                    required
-                >
-                {% for error in form.quantity.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        <label for="quantity">Quantity</label>
+        <input
+            type="number"
+            id="quantity"
+            name="quantity"
+            min="0.001"
+            step="0.001"
+            value="{{ form.quantity.value|default:'1' }}"
+            required
+        >
+        {% for error in form.quantity.errors %}
+        <p class="form-error">{{ error }}</p>
+        {% endfor %}
 
-                <label for="expiration">Expiration Date (Optional)</label>
-                <input
-                    type="date"
-                    id="expiration"
-                    name="expiration_date"
-                    value="{{ form.expiration_date.value|default:'' }}"
-                >
-                {% for error in form.expiration_date.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        <label for="{{ form.unit.id_for_label }}">Measurement Unit</label>
+        {{ form.unit }}
+        {% for error in form.unit.errors %}
+        <p class="form-error">{{ error }}</p>
+        {% endfor %}
 
-                <label for="photo">Ingredient Photo (Optional)</label>
-                <input
-                    type="file"
-                    id="photo"
-                    name="photo"
-                    accept="image/*"
-                >
-                {% for error in form.photo.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
-                <img id="photo-preview" class="photo-preview" alt="" style="display: none;">
+        <label for="expiration">Expiration Date (Optional)</label>
+        <input
+            type="date"
+            id="expiration"
+            name="expiration_date"
+            value="{{ form.expiration_date.value|default:'' }}"
+        >
+        {% for error in form.expiration_date.errors %}
+        <p class="form-error">{{ error }}</p>
+        {% endfor %}
 
-                <input type="hidden" id="barcode" name="barcode" value="{{ form.barcode.value|default:'' }}">
-                <input type="hidden" id="image-url" name="image_url" value="{{ form.image_url.value|default:'' }}">
+        <label for="photo">Ingredient Photo (Optional)</label>
+        <input type="file" id="photo" name="photo" accept="image/*">
+        {% for error in form.photo.errors %}
+        <p class="form-error">{{ error }}</p>
+        {% endfor %}
 
-                <button type="submit">Add Ingredient to Fridge</button>
+        <img
+            id="photo-preview"
+            class="photo-preview"
+            alt="Ingredient preview"
+            style="display: none;"
+        >
 
-            </form>
+        <input
+            type="hidden"
+            id="barcode"
+            name="barcode"
+            value="{{ form.barcode.value|default:'' }}"
+        >
+        <input
+            type="hidden"
+            id="image-url"
+            name="image_url"
+            value="{{ form.image_url.value|default:'' }}"
+        >
 
-        </div>
+        {% for error in form.barcode.errors %}
+        <p class="form-error">{{ error }}</p>
+        {% endfor %}
+
+        {% for error in form.image_url.errors %}
+        <p class="form-error">{{ error }}</p>
+        {% endfor %}
+
+        <button type="submit" id="save-ingredient">
+            Add Ingredient to Fridge
+        </button>
+
+        <a href="{% url 'add_ingredients' fridge.id %}" class="cancel-button">
+            Cancel
+        </a>
+    </form>
+</div>
 {% endblock %}
 
 {% block scripts %}
-        <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-        <script>
-            const READ_PHOTO_URL = "{% url 'read_barcode_photo' %}";
-            const LOOKUP_URL = "{% url 'lookup_barcode' 'CODE' %}";
-            const CSRF_TOKEN = "{{ csrf_token }}";
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script>
+    const READ_PHOTO_URL = "{% url 'read_barcode_photo' %}";
+    const LOOKUP_URL = "{% url 'lookup_barcode' 'CODE' %}";
+    const CSRF_TOKEN = "{{ csrf_token }}";
 
-            const scanButton = document.getElementById("scan-button");
-            const statusText = document.getElementById("scan-status");
-            const scanner = new Html5Qrcode("camera");
-            let cameraOn = false;
+    const scanButton = document.getElementById("scan-button");
+    const statusText = document.getElementById("scan-status");
+    const manualBarcode = document.getElementById("manual-barcode");
+    const lookupButton = document.getElementById("lookup-button");
+    const barcodePhoto = document.getElementById("barcode-photo");
+    const ingredient = document.getElementById("ingredient");
+    const barcode = document.getElementById("barcode");
+    const imageUrl = document.getElementById("image-url");
+    const photo = document.getElementById("photo");
+    const preview = document.getElementById("photo-preview");
+    const saveButton = document.getElementById("save-ingredient");
+    const form = document.querySelector(".barcode-form");
 
-            // Ask the server to look up the barcode and fill in the name
-            function lookUpBarcode(code) {
-                document.getElementById("barcode").value = code;
-                statusText.textContent = "Found barcode " + code + ", looking it up...";
+    const scanner = typeof Html5Qrcode !== "undefined"
+        ? new Html5Qrcode("camera")
+        : null;
 
-                fetch(LOOKUP_URL.replace("CODE", encodeURIComponent(code)))
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.found) {
-                            document.getElementById("ingredient").value = data.name;
-                            document.getElementById("image-url").value = data.image_url || "";
-                            statusText.textContent = "Found: " + data.name;
+    let cameraOn = false;
+    let cameraStarting = false;
+    let lookupSequence = 0;
+    let photoObjectUrl = null;
 
-                            // Show the product picture if no photo was uploaded
-                            const preview = document.getElementById("photo-preview");
-                            if (data.image_url && !document.getElementById("photo").files.length) {
-                                preview.src = data.image_url;
-                                preview.style.display = "block";
-                            }
-                        } else {
-                            statusText.textContent = "Barcode " + code + " not found. Type the name in below.";
-                        }
-                    })
-                    .catch(() => {
-                        statusText.textContent = "Couldn't look up " + code + ". Type the name in below.";
-                    });
+    if (!scanner) {
+        scanButton.disabled = true;
+        statusText.textContent =
+            "Camera scanner unavailable. Upload a photo or enter a barcode manually.";
+    }
+
+    function setBusy(busy) {
+        saveButton.disabled = busy;
+    }
+
+    function updatePreview() {
+        if (photoObjectUrl) {
+            URL.revokeObjectURL(photoObjectUrl);
+            photoObjectUrl = null;
+        }
+
+        if (photo.files.length) {
+            photoObjectUrl = URL.createObjectURL(photo.files[0]);
+            preview.src = photoObjectUrl;
+            preview.style.display = "block";
+        } else if (imageUrl.value) {
+            preview.src = imageUrl.value;
+            preview.style.display = "block";
+        } else {
+            preview.removeAttribute("src");
+            preview.style.display = "none";
+        }
+    }
+
+    async function stopCamera() {
+        if (!scanner || !cameraOn) return;
+
+        cameraOn = false;
+        scanButton.disabled = true;
+
+        try {
+            await scanner.stop();
+        } catch {
+        } finally {
+            scanButton.textContent = "Scan Barcode";
+            scanButton.disabled = false;
+        }
+    }
+
+    async function lookUpBarcode(code) {
+        code = String(code).trim();
+
+        if (!/^\d{8,14}$/.test(code)) {
+            statusText.textContent =
+                "Invalid barcode. Enter 8 to 14 digits.";
+            setBusy(false);
+            return;
+        }
+
+        const requestId = ++lookupSequence;
+
+        barcode.value = code;
+        manualBarcode.value = code;
+        ingredient.value = "";
+        imageUrl.value = "";
+
+        updatePreview();
+        setBusy(true);
+
+        statusText.textContent = "Looking up barcode " + code + "...";
+
+        try {
+            const response = await fetch(
+                LOOKUP_URL.replace("CODE", encodeURIComponent(code))
+            );
+
+            if (!response.ok) {
+                throw new Error("Lookup failed");
             }
 
-            function stopCamera() {
-                cameraOn = false;
-                scanButton.textContent = "Scan Barcode";
-                return scanner.stop().catch(() => {});
+            const data = await response.json();
+
+            if (requestId !== lookupSequence) return;
+
+            if (data.found && data.name) {
+                ingredient.value = data.name;
+                imageUrl.value = data.image_url || "";
+                statusText.textContent = "Found: " + data.name;
+                updatePreview();
+            } else {
+                statusText.textContent =
+                    "Product not found. Enter the ingredient name manually.";
             }
+        } catch {
+            if (requestId !== lookupSequence) return;
 
-            // Scan with the camera
-            scanButton.addEventListener("click", () => {
-                if (cameraOn) {
-                    stopCamera();
-                    statusText.textContent = "Position barcode here";
-                    return;
+            statusText.textContent =
+                "Product lookup unavailable. Enter the ingredient name manually.";
+        } finally {
+            if (requestId === lookupSequence) {
+                setBusy(false);
+            }
+        }
+    }
+
+    scanButton.addEventListener("click", async () => {
+        if (!scanner || cameraStarting) return;
+
+        if (cameraOn) {
+            await stopCamera();
+            statusText.textContent = "Position barcode here";
+            return;
+        }
+
+        cameraStarting = true;
+        scanButton.disabled = true;
+        statusText.textContent = "Starting camera...";
+
+        try {
+            await scanner.start(
+                { facingMode: "environment" },
+                {
+                    fps: 10,
+                    qrbox: { width: 280, height: 160 }
+                },
+                async code => {
+                    if (!cameraOn) return;
+
+                    if (!/^\d{8,14}$/.test(code)) return;
+
+                    await stopCamera();
+                    lookUpBarcode(code);
                 }
+            );
 
-                statusText.textContent = "Starting camera...";
-                scanner.start(
-                    { facingMode: "environment" },
-                    { fps: 10, qrbox: { width: 280, height: 160 } },
-                    code => {
-                        stopCamera();
-                        lookUpBarcode(code);
-                    }
-                )
-                .then(() => {
-                    cameraOn = true;
-                    scanButton.textContent = "Stop Camera";
-                    statusText.textContent = "Looking for a barcode...";
-                })
-                .catch(() => {
-                    statusText.textContent = "Couldn't open the camera. Try uploading a photo instead.";
-                });
+            cameraOn = true;
+            scanButton.textContent = "Stop Camera";
+            statusText.textContent = "Looking for a barcode...";
+        } catch {
+            cameraOn = false;
+            statusText.textContent =
+                "Couldn't open the camera. Try uploading a photo instead.";
+        } finally {
+            cameraStarting = false;
+            scanButton.disabled = false;
+        }
+    });
+
+    barcodePhoto.addEventListener("change", async event => {
+        const file = event.target.files[0];
+
+        if (!file) return;
+
+        if (file.size > 10 * 1024 * 1024) {
+            statusText.textContent =
+                "The barcode image must not exceed 10 MB.";
+            barcodePhoto.value = "";
+            return;
+        }
+
+        const requestId = ++lookupSequence;
+
+        barcode.value = "";
+        manualBarcode.value = "";
+        ingredient.value = "";
+        imageUrl.value = "";
+
+        updatePreview();
+        setBusy(true);
+
+        await stopCamera();
+
+        if (requestId !== lookupSequence) return;
+
+        statusText.textContent = "Reading the barcode...";
+
+        const data = new FormData();
+        data.append("barcode_photo", file);
+
+        try {
+            const response = await fetch(READ_PHOTO_URL, {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": CSRF_TOKEN
+                },
+                body: data
             });
 
-            // Scan from an uploaded photo (the server reads it with Python)
-            document.getElementById("barcode-photo").addEventListener("change", event => {
-                const file = event.target.files[0];
-                if (!file) return;
+            const result = await response.json();
 
-                if (cameraOn) stopCamera();
-                statusText.textContent = "Reading the barcode...";
+            if (requestId !== lookupSequence) return;
 
-                const data = new FormData();
-                data.append("barcode_photo", file);
+            if (response.ok && result.barcode) {
+                await lookUpBarcode(result.barcode);
+            } else {
+                statusText.textContent =
+                    result.error || "No barcode found. Try a clearer photo.";
+            }
+        } catch {
+            if (requestId !== lookupSequence) return;
 
-                fetch(READ_PHOTO_URL, {
-                    method: "POST",
-                    headers: { "X-CSRFToken": CSRF_TOKEN },
-                    body: data,
-                })
-                    .then(response => response.json())
-                    .then(result => {
-                        if (result.barcode) {
-                            lookUpBarcode(result.barcode);
-                        } else {
-                            statusText.textContent = result.error;
-                        }
-                    })
-                    .catch(() => {
-                        statusText.textContent = "Something went wrong reading that photo.";
-                    });
-            });
+            statusText.textContent =
+                "Something went wrong reading that photo.";
+        } finally {
+            if (requestId === lookupSequence) {
+                setBusy(false);
+            }
+        }
+    });
 
-            // Preview the ingredient photo
-            document.getElementById("photo").addEventListener("change", event => {
-                const file = event.target.files[0];
-                const preview = document.getElementById("photo-preview");
-                if (file) {
-                    preview.src = URL.createObjectURL(file);
-                    preview.style.display = "block";
-                }
-            });
-        </script>
+    async function lookupManualBarcode() {
+        const code = manualBarcode.value.trim();
+
+        if (!/^\d{8,14}$/.test(code)) {
+            statusText.textContent =
+                "Enter a valid barcode containing 8 to 14 digits.";
+            return;
+        }
+
+        await stopCamera();
+        lookUpBarcode(code);
+    }
+
+    lookupButton.addEventListener("click", lookupManualBarcode);
+
+    manualBarcode.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            lookupManualBarcode();
+        }
+    });
+
+    photo.addEventListener("change", updatePreview);
+
+    preview.addEventListener("error", () => {
+        preview.style.display = "none";
+    });
+
+    form.addEventListener("submit", event => {
+        if (saveButton.disabled) {
+            event.preventDefault();
+            return;
+        }
+
+        stopCamera();
+    });
+
+    window.addEventListener("pagehide", () => {
+        stopCamera();
+
+        if (photoObjectUrl) {
+            URL.revokeObjectURL(photoObjectUrl);
+        }
+    });
+
+    updatePreview();
+</script>
 {% endblock %}
