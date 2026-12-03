@@ -16,7 +16,7 @@
         {% block account_links %}
             {% if user.is_authenticated %}
                 <div class="account-links">
-                    <a href="{% url 'dashboard' %}" class="account-link">Household</a>
+                    <a href="{% url 'dashboard' %}" class="account-link">Family Members</a>
                     <form method="post" action="{% url 'logout' %}">
                         {% csrf_token %}
                         <button type="submit" class="account-link">Log Out</button>

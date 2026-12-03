@@ -1,33 +1,43 @@
 {% extends "base.html" %}
-{% comment %}Spence Space design version of the household page (accounts/views.py dashboard_view){% endcomment %}
-
-{% block title %}My Household - Spence Space{% endblock %}
-
+{% block title %}Family Members - Spence Space{% endblock %}
 {% block content %}
-        <div class="household-container">
-
-            <h2>{{ household.name }}</h2>
-
-            <h3>Household Members</h3>
-            <ul class="member-list">
-                {% for member in members %}
-                    <li>
-                        <span>{{ member.user.username }}</span>
-                        <span class="member-role">{{ member.get_role_display }}</span>
-                    </li>
-                {% endfor %}
-            </ul>
-
-            {% if is_owner %}
-            <div class="invite-box">
-                <p>Invite a family member with this code:</p>
-                <span class="invite-code">{{ household.invite_code }}</span>
-                <p class="form-hint">
-                    They enter this on the sign up page under
-                    "Join an existing household."
-                </p>
-            </div>
-            {% endif %}
-
-        </div>
+<div class="household-container">
+    <h2>Family Members</h2>
+    <h3>{{ household.name }}</h3>
+    <p>{{ members|length }} member{{ members|length|pluralize }}</p>
+    <ul class="member-list">
+        {% for member in members %}
+        <li>
+            <span class="member-name">
+                {{ member.user.username }}
+                {% if member.user == request.user %}(You){% endif %}
+            </span>
+            <span class="member-role">{{ member.get_role_display }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+    {% if is_owner %}
+    <div class="invite-box">
+        <h3>Invite a Family Member</h3>
+        <p>Share this invite code with your family members.</p>
+        <span class="invite-code" id="invite-code">{{ household.invite_code }}</span>
+        <button type="button" onclick="copyInviteCode(this)">Copy Code</button>
+        <p class="form-hint">Select "Join an existing household" during registration and enter this code.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function copyInviteCode(button) {
+    const code = document.getElementById("invite-code").textContent.trim();
+    try {
+        await navigator.clipboard.writeText(code);
+        button.textContent = "Copied!";
+        setTimeout(() => button.textContent = "Copy Code", 2000);
+    } catch {
+        button.textContent = "Copy the code manually";
+    }
+}
+</script>
 {% endblock %}
