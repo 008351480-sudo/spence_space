@@ -1,15 +1,23 @@
+
 {% extends "base.html" %}
-{% comment %}Django version of fridge.html{% endcomment %}
-
 {% block title %}{{ fridge.name }} - Spence Space{% endblock %}
-
 {% block content %}
-            <h2 class="fridge-title">{{ fridge.name }}</h2>
-
-            <div class="fridge-actions">
-                <a href="{% url 'scan_receipt' fridge.id %}">Scan Receipt</a>
-                <a href="{% url 'manual_ingredients' fridge.id %}">Add Ingredients Manually</a>
-                <a href="{% url 'scan_barcode' fridge.id %}">Scan Ingredient Barcode</a>
-                <a href="{% url 'fridge_stock' fridge.id %}">View Fridge Stock</a>
-            </div>
+<h2 class="fridge-title">{{ fridge.name }}</h2>
+<p class="fridge-location-label">{{ fridge.location }}</p>
+<div class="fridge-actions">
+    <a href="{% url 'scan_receipt' fridge.id %}">Scan Receipt</a>
+    <a href="{% url 'manual_ingredients' fridge.id %}">Add Ingredients Manually</a>
+    <a href="{% url 'scan_barcode' fridge.id %}">Scan Ingredient Barcode</a>
+    <a href="{% url 'fridge_stock' fridge.id %}">View Fridge Stock</a>
+</div>
+{% if is_owner %}
+<div class="fridge-management">
+    <h3>Manage Refrigerator</h3>
+    <a href="{% url 'edit_fridge' fridge.id %}" class="edit-fridge-button">Edit Refrigerator</a>
+    <form method="post" action="{% url 'delete_fridge' fridge.id %}" onsubmit="return confirm('Are you sure you want to delete this refrigerator? All ingredients stored inside it will also be permanently deleted.');">
+        {% csrf_token %}
+        <button type="submit" class="delete-fridge-button">Delete Refrigerator</button>
+    </form>
+</div>
+{% endif %}
 {% endblock %}

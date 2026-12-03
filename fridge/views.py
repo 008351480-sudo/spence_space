@@ -1,3 +1,4 @@
+from django.http import HttpResponseForbidden
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
@@ -21,19 +22,27 @@ def get_fridge(request, fridge_id):
     """Gets a fridge, but only if it belongs to the logged-in user's household."""
     return get_object_or_404(Fridge, id=fridge_id, household=get_household(request))
 
-
+def is_household_owner(request):
+    profile = request.user.profile
+    return (
+        profile.role == "owner"
+        and profile.household_id is not None
+        and profile.household.owner_id == request.user.id
+    )
 # ---------- My Fridges ----------
 
 @login_required
 def my_fridges_view(request):
-    """index.html - the list of the household's refrigerators."""
     fridges = get_household(request).fridges.all()
-    return render(request, "fridge/index.html", {"fridges": fridges})
-
+    return render(request, "fridge/index.html", {
+        "fridges": fridges,
+        "is_owner": is_household_owner(request),
+    })
 
 @login_required
 def add_fridge_view(request):
-    """add-fridge.html - creates a new refrigerator."""
+    if not is_household_owner(request):
+        return HttpResponseForbidden("Only household owners can create refrigerators.")
     if request.method == "POST":
         form = FridgeForm(request.POST)
         if form.is_valid():
@@ -43,12 +52,10 @@ def add_fridge_view(request):
             return redirect("fridge_created", fridge_id=fridge.id)
     else:
         form = FridgeForm()
-
-    return render(
-        request,
-        "fridge/add-fridge.html",
-        {"form": form, "locations": Fridge.LOCATION_CHOICES},
-    )
+    return render(request, "fridge/add-fridge.html", {
+        "form": form,
+        "locations": Fridge.LOCATION_CHOICES,
+    })
 
 
 @login_required
@@ -59,9 +66,40 @@ def fridge_created_view(request, fridge_id):
 
 @login_required
 def fridge_view(request, fridge_id):
-    """fridge.html - the options for one refrigerator."""
-    return render(request, "fridge/fridge.html", {"fridge": get_fridge(request, fridge_id)})
+    return render(request, "fridge/fridge.html", {
+        "fridge": get_fridge(request, fridge_id),
+        "is_owner": is_household_owner(request),
+    })
 
+@login_required
+def edit_fridge_view(request, fridge_id):
+    fridge = get_fridge(request, fridge_id)
+    if not is_household_owner(request):
+        return HttpResponseForbidden("Only household owners can edit refrigerators.")
+    if request.method == "POST":
+        form = FridgeForm(request.POST, instance=fridge)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Refrigerator updated successfully.")
+            return redirect("fridge", fridge_id=fridge.id)
+    else:
+        form = FridgeForm(instance=fridge)
+    return render(request, "fridge/edit-fridge.html", {
+        "fridge": fridge,
+        "form": form,
+        "locations": Fridge.LOCATION_CHOICES,
+    })
+
+@login_required
+@require_POST
+def delete_fridge_view(request, fridge_id):
+    fridge = get_fridge(request, fridge_id)
+    if not is_household_owner(request):
+        return HttpResponseForbidden("Only household owners can delete refrigerators.")
+    fridge_name = fridge.name
+    fridge.delete()
+    messages.success(request, f"{fridge_name} has been deleted.")
+    return redirect("my_fridges")
 
 @login_required
 def fridge_stock_view(request, fridge_id):

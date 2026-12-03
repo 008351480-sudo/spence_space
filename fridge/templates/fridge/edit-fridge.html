@@ -1,0 +1,23 @@
+
+{% extends "base.html" %}
+{% block title %}Edit Refrigerator - Spence Space{% endblock %}
+{% block nav %}{% endblock %}
+{% block content %}
+<h1>Edit Refrigerator</h1>
+<form class="add-fridge-form" method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <label for="fridge-name">Name</label>
+    <input type="text" id="fridge-name" name="name" value="{{ form.name.value|default:'' }}" maxlength="100" required>
+    {{ form.name.errors }}
+    <label for="location">Location:</label>
+    <select id="location" name="location">
+        {% for value, label in locations %}
+        <option value="{{ value }}" {% if form.location.value == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+    {{ form.location.errors }}
+    <button type="submit">Save Changes</button>
+    <a href="{% url 'fridge' fridge.id %}" class="cancel-fridge-edit">Cancel</a>
+</form>
+{% endblock %}
