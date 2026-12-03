@@ -5,10 +5,13 @@
 <div class="dashboard">
     <div class="dashboard-header">
         <h1>{{ household.name }}</h1>
-        <form method="post" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button type="submit" class="btn-secondary">Log Out</button>
-        </form>
+        <div class="dashboard-actions">
+            <a class="btn-secondary" href="{% url 'discover' %}">Discover Recipes</a>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn-secondary">Log Out</button>
+            </form>
+        </div>
     </div>
 
     <h2>Household Members</h2>
