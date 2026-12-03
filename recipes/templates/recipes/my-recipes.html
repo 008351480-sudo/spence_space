@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}My Recipes | Spence Space{% endblock %}
+{% block content %}
+<div class="saved-recipes-container">
+    <h1>My Recipes</h1>
+    <p class="recipe-section-description">View and manage your saved recipes.</p>
+    <div class="saved-recipes-stats">
+        <div class="saved-recipes-stat">
+            <span>Total Saved Recipes</span>
+            <strong>{{ total_saved }}</strong>
+        </div>
+    </div>
+    {% if recipes %}
+        <div class="saved-recipes-heading">
+            <h2>Saved Recipes</h2>
+            <a href="{% url 'discover' %}" class="recipe-secondary-button">Discover More Recipes</a>
+        </div>
+        <div class="saved-recipes-grid">
+            {% for recipe in recipes %}
+                {% include "recipes/recipe-item.html" with show_match=True %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="saved-recipes-empty">
+            <div class="saved-recipes-empty-icon">♡</div>
+            <h2>No Saved Recipes Yet</h2>
+            <p>Discover new recipes and select the heart button to save your favorites.</p>
+            <a href="{% url 'discover' %}" class="recipe-primary-button">Discover Recipes</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

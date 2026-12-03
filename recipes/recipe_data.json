@@ -4,6 +4,7 @@
   "pk": 1,
   "fields": {
     "name": "Fufu",
+    "cuisine": "Nigerian",
     "source_url": "https://www.africanbites.com/fufu-recipe/",
     "description": "",
     "instructions": "",
@@ -18,6 +19,7 @@
   "pk": 2,
   "fields": {
     "name": "Egusi",
+    "cuisine": "Nigerian",
     "source_url": "https://www.africanbites.com/egusi-soup/",
     "description": "",
     "instructions": "",
@@ -32,6 +34,7 @@
   "pk": 3,
   "fields": {
     "name": "Egg Drop Soup",
+    "cuisine": "Chinese",
     "source_url": "https://www.themealdb.com/meal/52955",
     "description": "",
     "instructions": "In a wok add chicken broth and wait for it to boil.\r\nNext add salt, sugar, white pepper, sesame seed oil.\r\nWhen the chicken broth is boiling add the vegetables to the wok.\r\nTo thicken the sauce, whisk together 1 Tablespoon of cornstarch and 2 Tablespoon of water in a bowl and slowly add to your soup until it's the right thickness.\r\nNext add 1 egg slightly beaten with a knife or fork and add it to the soup slowly and stir for 8 seconds\r\nServe the soup in a bowl and add the green onions on top.",
@@ -46,6 +49,7 @@
   "pk": 4,
   "fields": {
     "name": "Orange Chicken",
+    "cuisine": "Chinese",
     "source_url": "https://www.themealdb.com/meal/53365",
     "description": "",
     "instructions": "Make the orange sauce:\r\nWhisk together sauce ingredients in a medium bowl. Set aside.\r\n\r\n\r\nPrep the chicken:\r\nCut chicken into about 1-inch cubes. Whisk eggs with salt and black pepper in a bowl and add chicken. Stir together.\r\n\r\nIn a separate bowl, whisk together flour and cornstarch. Remove chicken from eggs with a slotted spoon or tongs, letting excess egg drain off, then transfer to cornstarch mixture and coat well.\r\n\r\n\r\nFry the chicken:\r\nAdd oil to a large 10- to 12-inch skillet. Heat over medium-high heat until it reaches 350°F. If you don’t have a thermometer, you can also test the temperature by sprinkling in some flour. If the oil is hot enough, it should fizzle immediately.\r\n\r\nOnce oil is hot, fry the chicken in two batches. The oil might not completely cover the chicken—that’s okay. Cook for 3 to 4 minutes. Flip the chicken pieces and cook until the chicken is cooked through, about 3 to 4 more minutes. Total cook time is about 6 to 8 minutes.\r\n\r\nRemove fried chicken cubes and transfer to a plate lined with paper towels, so the chicken can drain. Repeat until all the chicken is cooked.\r\n\r\n\r\nSimmer the chicken in the sauce:\r\nOnce chicken is done, pour out hot oil and wipe pan clean. Add a fresh tablespoon of oil along with chopped garlic and shallot. Cook for a minute and then add the sauce. Simmer the sauce until it starts to thicken.\r\n\r\nOnce the sauce is lightly bubbling, add fried chicken and toss together to coat. The sauce should continue to thicken and stick to the chicken. Let simmer for a minute or two more. Serve orange chicken over cooked white rice, garnished with sesame seeds and fresh scallions.\r\n\r\nDid you love this recipe? Let us know with a rating and review!\r\n\r\n\r\nLEFTOVERS! The orange chicken keeps well in the fridge for 5 days. Reheat in a skillet with a splash of water over low heat. Freeze the orange chicken for up to 3 months, but be sure to thaw it before reheating so the chicken doesn’t clump together.",
@@ -60,6 +64,7 @@
   "pk": 5,
   "fields": {
     "name": "Goat Birreria Tacos",
+    "cuisine": "Mexican",
     "source_url": "https://www.epicurious.com/recipes/food/views/goat-birria-tacos-with-cucumber-pico-de-gallo",
     "description": "",
     "instructions": "",
@@ -74,6 +79,7 @@
   "pk": 6,
   "fields": {
     "name": "Birria",
+    "cuisine": "Mexican",
     "source_url": "https://www.isabeleats.com/authentic-birria/",
     "description": "",
     "instructions": "",
@@ -88,6 +94,7 @@
   "pk": 7,
   "fields": {
     "name": "Crepes",
+    "cuisine": "French",
     "source_url": "https://www.allrecipes.com/recipe/16383/basic-crepes/",
     "description": "",
     "instructions": "",
@@ -102,6 +109,7 @@
   "pk": 8,
   "fields": {
     "name": "Pan Pizza",
+    "cuisine": "Italian",
     "source_url": "https://www.177milkstreet.com/recipes/pour-in-the-pan-pizza",
     "description": "",
     "instructions": "",
@@ -116,6 +124,7 @@
   "pk": 9,
   "fields": {
     "name": "Corn Bread",
+    "cuisine": "American",
     "source_url": "https://www.spendwithpennies.com/homemade-cornbread-recipe/",
     "description": "",
     "instructions": "",
@@ -130,6 +139,7 @@
   "pk": 10,
   "fields": {
     "name": "Chilli",
+    "cuisine": "American",
     "source_url": "https://www.themealdb.com/meal/52826",
     "description": "",
     "instructions": "Preheat the oven to 120C/225F/gas mark 1.\r\n\r\nTake the meat out of the fridge to de-chill. Pulse the onions and garlic in a food processor until finely chopped. Heat 2 tbsp olive oil in a large casserole and sear the meat on all sides until golden.\r\n\r\nSet to one side and add another small slug of oil to brown the chorizo. Remove and add the onion and garlic, spices, herbs and chillies then cook until soft in the chorizo oil. Season with salt and pepper and add the vinegar, tomatoes, ketchup and sugar.\r\n\r\nPut all the meat back into the pot with 400ml water (or red wine if you prefer), bring up to a simmer and cook, covered, in the low oven.\r\n\r\nAfter 2 hours, check the meat and add the beans. Cook for a further hour and just before serving, pull the meat apart with a pair of forks.",
@@ -144,6 +154,7 @@
   "pk": 11,
   "fields": {
     "name": "Smash Burger",
+    "cuisine": "American",
     "source_url": "https://www.hellofresh.com/recipes/cheesy-smashed-burgers-64ad623c08c61453c499a919",
     "description": "",
     "instructions": "",
@@ -158,6 +169,7 @@
   "pk": 12,
   "fields": {
     "name": "Mini Corn Dogs",
+    "cuisine": "American",
     "source_url": "https://www.delish.com/cooking/recipe-ideas/a65668480/best-mini-corn-dogs-recipe/",
     "description": "",
     "instructions": "",
@@ -172,6 +184,7 @@
   "pk": 13,
   "fields": {
     "name": "Mac In Cheese",
+    "cuisine": "American",
     "source_url": "https://joyfoodsunshine.com/homemade-mac-and-cheese/",
     "description": "",
     "instructions": "",
@@ -186,6 +199,7 @@
   "pk": 14,
   "fields": {
     "name": "Tuna Patties",
+    "cuisine": "American",
     "source_url": "https://www.simplyrecipes.com/recipes/tuna_patties/",
     "description": "",
     "instructions": "",
@@ -200,6 +214,7 @@
   "pk": 15,
   "fields": {
     "name": "Vanilla Cake",
+    "cuisine": "American",
     "source_url": "https://preppykitchen.com/1448-2/",
     "description": "",
     "instructions": "",
@@ -214,6 +229,7 @@
   "pk": 16,
   "fields": {
     "name": "Fried Chicken",
+    "cuisine": "Southern American",
     "source_url": "https://www.themealdb.com/meal/52813",
     "description": "",
     "instructions": "Preheat fryer to 350°F. Thoroughly mix together all the spice mix ingredients.\r\nCombine spice mix with flour, brown sugar and salt.\r\nDip chicken pieces in egg white to lightly coat them, then transfer to flour mixture. Turn a few times and make sure the flour mix is really stuck to the chicken. Repeat with all the chicken pieces.\r\nLet chicken pieces rest for 5 minutes so crust has a chance to dry a bit.\r\nFry chicken in batches. Breasts and wings should take 12-14 minutes, and legs and thighs will need a few more minutes. Chicken pieces are done when a meat thermometer inserted into the thickest part reads 165°F.\r\nLet chicken drain on a few paper towels when it comes out of the fryer. Serve hot.",
@@ -228,6 +244,7 @@
   "pk": 17,
   "fields": {
     "name": "Lemon Chicken",
+    "cuisine": "International",
     "source_url": "https://www.saltandlavender.com/lemon-butter-chicken/",
     "description": "",
     "instructions": "",
@@ -242,6 +259,7 @@
   "pk": 18,
   "fields": {
     "name": "Horchata",
+    "cuisine": "Mexican",
     "source_url": "https://www.muydelish.com/traditional-mexican-horchata/",
     "description": "",
     "instructions": "",
@@ -256,6 +274,7 @@
   "pk": 19,
   "fields": {
     "name": "Lemonade",
+    "cuisine": "American",
     "source_url": "https://sugarspunrun.com/homemade-lemonade-recipe/",
     "description": "",
     "instructions": "",
@@ -270,6 +289,7 @@
   "pk": 20,
   "fields": {
     "name": "Fried Rice",
+    "cuisine": "Chinese",
     "source_url": "https://www.themealdb.com/meal/53367",
     "description": "",
     "instructions": "Fried rice is best made with leftover rice that's at least a day old. Otherwise it becomes gummy in the skillet.\r\nIf you don’t have any leftover rice from the night before, cook a batch of rice and spread it on a large baking sheet or several large plates. Let the rice dry out for about 1 to 2 hours before using it for fried rice.\r\n\r\nRice sticks to the pan very easily, so make sure to use a wok or pan that doesn’t have a sticky surface. I usually cook stir-fries in my seasoned carbon steel wok, but cast iron or nonstick pans work well, too. You might need to add a little more oil if things aren’t releasing easily.\r\n\r\nPrepare the chicken:\r\nChop the chicken into small 1/4-inch to 1/2-inch cubes. Sprinkle 1/2 teaspoon of salt over the chicken and mix to combine. Set the chicken aside for about 10 minutes (I usually use this time to chop all the vegetables).\r\n\r\nScramble the egg:\r\nHeat a wok or large sauté pan over medium-high heat. Swirl in a tablespoon of oil and add the whisked eggs. Use a spatula to quickly scramble the eggs, breaking the curds into smaller pieces as they come together. Transfer the eggs to a plate.\r\n\r\nCook the chicken:\r\nAdd another tablespoon of oil in the wok or pan. Add the chicken and cook for 4 to 5 minutes, stirring occasionally. Turn off the heat and transfer the cooked chicken to a plate.\r\n\r\nUsing your spatula, scrape off any chicken bits that are still stuck to the wok so they don't burn during the next step. You can also use paper towels to wipe down your wok or pan.\r\n\r\nCook the vegetables:\r\nSwirl 1 tablespoon of oil into the wok over medium-high heat. Add the diced onions and cook them for 1 minute, until they start to soften. Mix in the minced garlic and ginger and cook until fragrant, about 30 seconds. Add the diced carrots and cook for 2 minutes, stirring frequently. Add 1/2 teaspoon salt and the peas, and stir to incorporate.\r\n\r\nCook the rice:\r\nAdd the rice to the wok or pan on top of the vegetables and stir to combine. Using the back of your spatula, smash any large chunks of rice to break them apart. Add the white and green parts of the sliced scallions (save the dark green parts) and five-spice powder. Stir to incorporate. If the rice starts to stick to the pan, stir in a little more oil.\r\n\r\nDrizzle the soy sauce and sesame oil over the rice and stir to incorporate. Stir in the cooked chicken, scrambled eggs, and the dark parts of the scallions. Stir briefly to bring it together, and cook for another 1 to 2 minutes.\r\n\r\nServe:\r\nTaste, and add more soy sauce if necessary. Serve immediately.",
@@ -284,6 +304,7 @@
   "pk": 21,
   "fields": {
     "name": "Omelet",
+    "cuisine": "International",
     "source_url": "https://www.themealdb.com/meal/52915",
     "description": "",
     "instructions": "Get everything ready. Warm a 20cm (measured across the top) non-stick frying pan on a medium heat. Crack the eggs into a bowl and beat them with a fork so they break up and mix, but not as completely as you would for scrambled egg. With the heat on medium-hot, drop one knob of butter into the pan. It should bubble and sizzle, but not brown. Season the eggs with the Parmesan and a little salt and pepper, and pour into the pan.\r\nLet the eggs bubble slightly for a couple of seconds, then take a wooden fork or spatula and gently draw the mixture in from the sides of the pan a few times, so it gathers in folds in the centre. Leave for a few seconds, then stir again to lightly combine uncooked egg with cooked. Leave briefly again, and when partly cooked, stir a bit faster, stopping while there’s some barely cooked egg left. With the pan flat on the heat, shake it back and forth a few times to settle the mixture. It should slide easily in the pan and look soft and moist on top. A quick burst of heat will brown the underside.\r\nGrip the handle underneath. Tilt the pan down away from you and let the omelette fall to the edge. Fold the side nearest to you over by a third with your fork, and keep it rolling over, so the omelette tips onto a plate – or fold it in half, if that’s easier. For a neat finish, cover the omelette with a piece of kitchen paper and plump it up a bit with your fingers. Rub the other knob of butter over to glaze. Serve immediately.",
@@ -298,6 +319,7 @@
   "pk": 22,
   "fields": {
     "name": "Deviled Eggs",
+    "cuisine": "American",
     "source_url": "https://tastesbetterfromscratch.com/traditional-deviled-eggs/",
     "description": "",
     "instructions": "",
@@ -312,6 +334,7 @@
   "pk": 23,
   "fields": {
     "name": "Bulgogi",
+    "cuisine": "Korean",
     "source_url": "https://www.maangchi.com/recipe/easy-bulgogi",
     "description": "",
     "instructions": "",
@@ -326,6 +349,7 @@
   "pk": 24,
   "fields": {
     "name": "Goat Cheese and Onion soup",
+    "cuisine": "French",
     "source_url": "https://www.leeandthesweetlife.com/recipes-blogs/goats-cheese-amp-onion-soup",
     "description": "",
     "instructions": "",
@@ -340,6 +364,7 @@
   "pk": 25,
   "fields": {
     "name": "Salted Caramel",
+    "cuisine": "American",
     "source_url": "https://sallysbakingaddiction.com/homemade-salted-caramel-recipe/",
     "description": "",
     "instructions": "",
@@ -354,6 +379,7 @@
   "pk": 26,
   "fields": {
     "name": "Apple Cider Donuts",
+    "cuisine": "American",
     "source_url": "https://sallysbakingaddiction.com/baked-apple-cider-donuts/",
     "description": "",
     "instructions": "",
@@ -368,6 +394,7 @@
   "pk": 27,
   "fields": {
     "name": "Cinnamon Rolls",
+    "cuisine": "American",
     "source_url": "https://sallysbakingaddiction.com/overnight-cinnamon-rolls/",
     "description": "",
     "instructions": "",
@@ -382,6 +409,7 @@
   "pk": 28,
   "fields": {
     "name": "Pumpkin Bread",
+    "cuisine": "American",
     "source_url": "https://sallysbakingaddiction.com/pumpkin-chocolate-chip-bread/",
     "description": "",
     "instructions": "",
@@ -396,6 +424,7 @@
   "pk": 29,
   "fields": {
     "name": "Thick Cut Pan Roasted Steak",
+    "cuisine": "American",
     "source_url": "https://www.seriouseats.com/butter-basted-pan-seared-steaks-recipe",
     "description": "",
     "instructions": "",
@@ -410,6 +439,7 @@
   "pk": 30,
   "fields": {
     "name": "Buttered Turkey",
+    "cuisine": "American",
     "source_url": "https://www.chasingtheseasons.com/butter-roasted-turkey-with-herbes-de-provence-citrus/",
     "description": "",
     "instructions": "",
@@ -424,6 +454,7 @@
   "pk": 31,
   "fields": {
     "name": "Chicken Lettuce Wrap",
+    "cuisine": "Chinese",
     "source_url": "https://www.thekitchn.com/how-to-make-chicken-lettuce-wraps-cooking-lessons-from-the-kitchn-220124",
     "description": "",
     "instructions": "",
@@ -438,6 +469,7 @@
   "pk": 32,
   "fields": {
     "name": "Sesame Tofu",
+    "cuisine": "Chinese",
     "source_url": "https://eatwithclarity.com/sheet-pan-sesame-tofu-vegetables/",
     "description": "",
     "instructions": "",
@@ -452,6 +484,7 @@
   "pk": 33,
   "fields": {
     "name": "Beef Stir Fry",
+    "cuisine": "Chinese",
     "source_url": "https://www.allrecipes.com/recipe/228823/quick-beef-stir-fry/",
     "description": "",
     "instructions": "",
@@ -466,6 +499,7 @@
   "pk": 34,
   "fields": {
     "name": "Corn Pudding",
+    "cuisine": "American",
     "source_url": "https://cooking.nytimes.com/recipes/1026246-min-jin-lees-corn-pudding",
     "description": "",
     "instructions": "",
@@ -480,6 +514,7 @@
   "pk": 35,
   "fields": {
     "name": "Corn Soup",
+    "cuisine": "American",
     "source_url": "https://www.themealdb.com/meal/53532",
     "description": "",
     "instructions": "Place the corn, water, chicken or vegetable bouillon, garlic, salt, pepper, cilantro, potatoes and scallions in a large pot and bring to a boil. Reduce heat to medium low and simmer for approximately 4 minutes or until the corn is tender.\r\nRemove from the heat. Puruée the soup in a blender and return to the pot, add the cream and heat over medium heat for 15 minutes, stirring occasionally.\r\nPour into bowls, garnish with cilantro and potato sticks.\r\nNotes\r\n\r\n*Fresh corn or frozen corn will work for this soup recipe. I usually use fresh corn, but I use organic corn kernels in the winter to make this soup.\r\n*To store: Place cooled corn soup in an airtight container and store in the fridge for up to 3 days.",
@@ -494,6 +529,7 @@
   "pk": 36,
   "fields": {
     "name": "Shredded Beef",
+    "cuisine": "American",
     "source_url": "https://www.themealdb.com/meal/53328",
     "description": "",
     "instructions": "Season beef with salt, pepper and minced garlic\r\nChop 1 onion in 4 big wedges\r\nPlace in the beef pressure cooker with the 4 wedges of onion and the stock\r\nPressure cook for 20 minutes\r\nRelease the pressure and open the lid\r\nRemove the beef and SAVE 2 cups of stock in another container\r\nWith 2 forks, shred the beef. Beef should be tender enough to so easily. If not, cook for another 10 minutes\r\nPress the saute button of the Instant pot. Add the olive oil\r\nWhen the machine beeps, add the sliced onion, pepper and tomatoes. Cook until tender\r\nAdd the shredded beef back in the pot and mix\r\nPour in 1 1/2 cups of the saved stock, the Worcestershire sauce, tomato paste, ketchup and cumin. Mix\r\nIf sauce seems to dry, add a tad more of stock\r\nSeason with salt and pepper\r\nServe!",
@@ -508,6 +544,7 @@
   "pk": 37,
   "fields": {
     "name": "Philly Roast Pork Sandwich",
+    "cuisine": "American",
     "source_url": "https://www.seriouseats.com/philly-roast-pork-sandwich-recipe-8605326",
     "description": "",
     "instructions": "",
@@ -522,6 +559,7 @@
   "pk": 38,
   "fields": {
     "name": "BBQ Roast Pork Sandwich",
+    "cuisine": "American",
     "source_url": "https://www.chelseasmessyapron.com/pulled-pork-sandwich-recipe/",
     "description": "",
     "instructions": "",
@@ -536,6 +574,7 @@
   "pk": 39,
   "fields": {
     "name": "Eggs Benedict",
+    "cuisine": "American",
     "source_url": "https://www.therandomrecipe.com/recipes/food/eggs-benedict-hollandaise",
     "description": "",
     "instructions": "",
@@ -550,6 +589,7 @@
   "pk": 40,
   "fields": {
     "name": "Greek Chicken Rice Bowl",
+    "cuisine": "Greek",
     "source_url": "https://www.therandomrecipe.com/recipes/food/greek-chicken-rice-bowls-with-tzatziki",
     "description": "",
     "instructions": "",
@@ -564,6 +604,7 @@
   "pk": 41,
   "fields": {
     "name": "Stuffed Peppers",
+    "cuisine": "American",
     "source_url": "https://www.delish.com/cooking/recipe-ideas/a23014857/classic-stuffed-peppers-recipe/",
     "description": "",
     "instructions": "",
@@ -578,6 +619,7 @@
   "pk": 42,
   "fields": {
     "name": "Udon Soup Recipe",
+    "cuisine": "Japanese",
     "source_url": "https://www.justonecookbook.com/udon-noodle-soup/",
     "description": "",
     "instructions": "",
@@ -592,6 +634,7 @@
   "pk": 43,
   "fields": {
     "name": "Yaki Sobba Noodles",
+    "cuisine": "Japanese",
     "source_url": "https://momsdish.com/simple-yakisoba-noodles-recipe",
     "description": "",
     "instructions": "",
@@ -606,6 +649,7 @@
   "pk": 44,
   "fields": {
     "name": "Granola",
+    "cuisine": "American",
     "source_url": "https://cookieandkate.com/healthy-granola-recipe/",
     "description": "",
     "instructions": "",
@@ -620,6 +664,7 @@
   "pk": 45,
   "fields": {
     "name": "Lentil Soup",
+    "cuisine": "International",
     "source_url": "https://www.recipetineats.com/lentil-soup/",
     "description": "",
     "instructions": "",
@@ -634,6 +679,7 @@
   "pk": 46,
   "fields": {
     "name": "Tomato Soup",
+    "cuisine": "American",
     "source_url": "https://www.themealdb.com/meal/52841",
     "description": "",
     "instructions": "Put the oil, onions, celery, carrots, potatoes and bay leaves in a big casserole dish, or two saucepans. Fry gently until the onions are softened – about 10-15 mins. Fill the kettle and boil it.\r\nStir in the tomato purée, sugar, vinegar, chopped tomatoes and passata, then crumble in the stock cubes. Add 1 litre boiling water and bring to a simmer. Cover and simmer for 15 mins until the potato is tender, then remove the bay leaves. Purée with a stick blender (or ladle into a blender in batches) until very smooth. Season to taste and add a pinch more sugar if it needs it. The soup can now be cooled and chilled for up to 2 days, or frozen for up to 3 months.\r\nTo serve, reheat the soup, stirring in the milk – try not to let it boil. Serve in small bowls with cheesy sausage rolls.",
@@ -648,6 +694,7 @@
   "pk": 47,
   "fields": {
     "name": "Beef Chili",
+    "cuisine": "American",
     "source_url": "https://www.therandomrecipe.com/recipes/food/classic-beef-chili",
     "description": "",
     "instructions": "",
@@ -662,6 +709,7 @@
   "pk": 48,
   "fields": {
     "name": "Baked Chicken Wings",
+    "cuisine": "American",
     "source_url": "https://tastesbetterfromscratch.com/crispy-baked-chicken-wings/",
     "description": "",
     "instructions": "",
@@ -676,6 +724,7 @@
   "pk": 49,
   "fields": {
     "name": "Hot Wings",
+    "cuisine": "American",
     "source_url": "https://www.thespicehouse.com/blogs/recipes/insane-hot-chicken-wings",
     "description": "",
     "instructions": "",
@@ -690,6 +739,7 @@
   "pk": 50,
   "fields": {
     "name": "Banana Pudding",
+    "cuisine": "American",
     "source_url": "https://www.allrecipes.com/recipe/22749/the-best-banana-pudding/",
     "description": "",
     "instructions": "",
@@ -704,6 +754,7 @@
   "pk": 51,
   "fields": {
     "name": "Honey Garlic Salmon",
+    "cuisine": "International",
     "source_url": "https://www.thechunkychef.com/honey-garlic-glazed-salmon/",
     "description": "",
     "instructions": "",
@@ -718,6 +769,7 @@
   "pk": 52,
   "fields": {
     "name": "Pho Bo",
+    "cuisine": "Vietnamese",
     "source_url": "https://www.therandomrecipe.com/recipes/food/pho-bo",
     "description": "",
     "instructions": "",
@@ -732,6 +784,7 @@
   "pk": 53,
   "fields": {
     "name": "Elote",
+    "cuisine": "Mexican",
     "source_url": "https://tastesbetterfromscratch.com/elote/",
     "description": "",
     "instructions": "",
@@ -746,6 +799,7 @@
   "pk": 54,
   "fields": {
     "name": "Clam Chouder",
+    "cuisine": "American",
     "source_url": "https://thecozycook.com/clam-chowder-recipe/",
     "description": "",
     "instructions": "",
@@ -760,6 +814,7 @@
   "pk": 55,
   "fields": {
     "name": "Gumbo",
+    "cuisine": "Southern American",
     "source_url": "https://tastesbetterfromscratch.com/authentic-new-orleans-style-gumbo/",
     "description": "",
     "instructions": "",
@@ -774,6 +829,7 @@
   "pk": 56,
   "fields": {
     "name": "Grill Cheese",
+    "cuisine": "American",
     "source_url": "https://www.recipetineats.com/grilled-cheese-sandwich/",
     "description": "",
     "instructions": "",
@@ -788,6 +844,7 @@
   "pk": 57,
   "fields": {
     "name": "Garlic Shrimp",
+    "cuisine": "International",
     "source_url": "https://www.allrecipes.com/recipe/220597/simple-garlic-shrimp/",
     "description": "",
     "instructions": "",
@@ -802,6 +859,7 @@
   "pk": 58,
   "fields": {
     "name": "Baked Lobster tail",
+    "cuisine": "American",
     "source_url": "https://www.allrecipes.com/recipe/220597/simple-garlic-shrimp/",
     "description": "",
     "instructions": "",
@@ -816,6 +874,7 @@
   "pk": 59,
   "fields": {
     "name": "Crab Pasta",
+    "cuisine": "International",
     "source_url": "https://www.twopurplefigs.com/crab-pasta/",
     "description": "",
     "instructions": "",
@@ -830,6 +889,7 @@
   "pk": 60,
   "fields": {
     "name": "Tomato Rigatoni Pasta",
+    "cuisine": "Italian",
     "source_url": "https://www.thekitchn.com/creamy-tomato-rigatoni-pasta-recipe-23694989",
     "description": "",
     "instructions": "",
@@ -844,6 +904,7 @@
   "pk": 61,
   "fields": {
     "name": "Pasta Fresca",
+    "cuisine": "Italian",
     "source_url": "https://iowagirleats.com/pasta-fresca/",
     "description": "",
     "instructions": "",
@@ -858,6 +919,7 @@
   "pk": 62,
   "fields": {
     "name": "Red Velvet Cupcake",
+    "cuisine": "American",
     "source_url": "https://www.mccormick.com/blogs/recipes/red-velvet-cupcakes",
     "description": "",
     "instructions": "",
@@ -872,6 +934,7 @@
   "pk": 63,
   "fields": {
     "name": "Carrot Cake",
+    "cuisine": "American",
     "source_url": "https://www.themealdb.com/meal/52897",
     "description": "",
     "instructions": "For the carrot cake, preheat the oven to 160C/325F/Gas 3. Grease and line a 26cm/10in springform cake tin.\r\nMix all of the ingredients for the carrot cake, except the carrots and walnuts, together in a bowl until well combined. Stir in the carrots and walnuts.\r\nSpoon the mixture into the cake tin and bake for 1 hour 15 minutes, or until a skewer inserted into the middle comes out clean. Remove the cake from the oven and set aside to cool for 10 minutes, then carefully remove the cake from the tin and set aside to cool completely on a cooling rack.\r\nMeanwhile, for the icing, beat the cream cheese, caster sugar and butter together in a bowl until fluffy. Spread the icing over the top of the cake with a palette knife.",
@@ -886,6 +949,7 @@
   "pk": 64,
   "fields": {
     "name": "Spinach Beef Soup",
+    "cuisine": "International",
     "source_url": "https://www.tasteofhome.com/recipes/one-pot-spinach-beef-soup/",
     "description": "",
     "instructions": "",
@@ -900,6 +964,7 @@
   "pk": 65,
   "fields": {
     "name": "Barbecue Chicken Quesadilla",
+    "cuisine": "Mexican",
     "source_url": "https://www.tasteofhome.com/recipes/barbecue-chicken-quesadillas/",
     "description": "",
     "instructions": "",
@@ -914,6 +979,7 @@
   "pk": 66,
   "fields": {
     "name": "Tater Tot Hot Dish",
+    "cuisine": "American",
     "source_url": "https://www.tasteofhome.com/recipes/tater-topped-casserole/",
     "description": "",
     "instructions": "",
@@ -928,6 +994,7 @@
   "pk": 67,
   "fields": {
     "name": "Taco Salad",
+    "cuisine": "Mexican",
     "source_url": "https://www.tasteofhome.com/recipes/easy-ground-beef-taco-salad/",
     "description": "",
     "instructions": "",
@@ -942,6 +1009,7 @@
   "pk": 68,
   "fields": {
     "name": "Swedish Meatballs",
+    "cuisine": "Swedish",
     "source_url": "https://thecozycook.com/swedish-meatball-recipe/",
     "description": "",
     "instructions": "",
@@ -956,6 +1024,7 @@
   "pk": 69,
   "fields": {
     "name": "Spaghetti",
+    "cuisine": "Italian",
     "source_url": "https://www.themealdb.com/meal/52770",
     "description": "",
     "instructions": "Put the onion and oil in a large pan and fry over a fairly high heat for 3-4 mins. Add the garlic and mince and fry until they both brown. Add the mushrooms and herbs, and cook for another couple of mins.\r\n\r\nStir in the tomatoes, beef stock, tomato ketchup or purée, Worcestershire sauce and seasoning. Bring to the boil, then reduce the heat, cover and simmer, stirring occasionally, for 30 mins.\r\n\r\nMeanwhile, cook the spaghetti in a large pan of boiling, salted water, according to packet instructions. Drain well, run hot water through it, put it back in the pan and add a dash of olive oil, if you like, then stir in the meat sauce. Serve in hot bowls and hand round Parmesan cheese, for sprinkling on top.",
@@ -970,6 +1039,7 @@
   "pk": 70,
   "fields": {
     "name": "Lasagna",
+    "cuisine": "Italian",
     "source_url": "https://www.tasteofhome.com/recipes/best-lasagna/",
     "description": "",
     "instructions": "",
@@ -984,6 +1054,7 @@
   "pk": 71,
   "fields": {
     "name": "Chicken Fajita",
+    "cuisine": "Mexican",
     "source_url": "https://www.spendwithpennies.com/easy-chicken-fajitas/",
     "description": "",
     "instructions": "",
@@ -998,6 +1069,7 @@
   "pk": 72,
   "fields": {
     "name": "Albondigas",
+    "cuisine": "Mexican",
     "source_url": "https://www.bascofinefoods.com/spanish-recipes/albondigas/",
     "description": "",
     "instructions": "",
@@ -1012,6 +1084,7 @@
   "pk": 73,
   "fields": {
     "name": "Hamburger Casserole",
+    "cuisine": "American",
     "source_url": "https://www.allrecipes.com/recipe/231808/grandmas-ground-beef-casserole/",
     "description": "",
     "instructions": "",
@@ -1026,6 +1099,7 @@
   "pk": 74,
   "fields": {
     "name": "Spinach Dip",
+    "cuisine": "American",
     "source_url": "https://www.epicurious.com/recipes/food/views/simple-spinach-dip",
     "description": "",
     "instructions": "",
@@ -1040,6 +1114,7 @@
   "pk": 75,
   "fields": {
     "name": "Spinach And Artichoke Baked Potatoes",
+    "cuisine": "American",
     "source_url": "https://www.seriouseats.com/spinach-artichoke-dip-baked-potatoes-recipe",
     "description": "",
     "instructions": "",
@@ -1054,6 +1129,7 @@
   "pk": 76,
   "fields": {
     "name": "Pancakes",
+    "cuisine": "American",
     "source_url": "https://www.themealdb.com/meal/52854",
     "description": "",
     "instructions": "Put the flour, eggs, milk, 1 tbsp oil and a pinch of salt into a bowl or large jug, then whisk to a smooth batter. Set aside for 30 mins to rest if you have time, or start cooking straight away.\r\nSet a medium frying pan or crêpe pan over a medium heat and carefully wipe it with some oiled kitchen paper. When hot, cook your pancakes for 1 min on each side until golden, keeping them warm in a low oven as you go.\r\nServe with lemon wedges and sugar, or your favourite filling. Once cold, you can layer the pancakes between baking parchment, then wrap in cling film and freeze for up to 2 months.",
@@ -1068,6 +1144,7 @@
   "pk": 77,
   "fields": {
     "name": "Waffles",
+    "cuisine": "American",
     "source_url": "https://www.allrecipes.com/recipe/20513/classic-waffles/",
     "description": "",
     "instructions": "",

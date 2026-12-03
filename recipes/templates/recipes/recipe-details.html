@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}{{ recipe.name }} | Spence Space{% endblock %}
+{% block content %}
+<div class="recipe-details-container">
+    <a href="{% url 'discover' %}" class="recipe-back-link">← Back to Discover</a>
+    <div class="recipe-details-header">
+        <div class="recipe-details-image">
+            {% if recipe.image_url %}
+                <img src="{{ recipe.image_url }}" alt="{{ recipe.name }}">
+            {% else %}
+                <div class="recipe-image-placeholder">No Image Available</div>
+            {% endif %}
+        </div>
+        <div class="recipe-details-info">
+            <h1>{{ recipe.name }}</h1>
+            {% if recipe.cuisine %}
+                <p class="recipe-cuisine">{{ recipe.cuisine }} Cuisine</p>
+            {% endif %}
+            {% if recipe.description %}
+                <p>{{ recipe.description }}</p>
+            {% endif %}
+            <div class="recipe-metadata">
+                {% if recipe.prep_time %}
+                    <div>
+                        <strong>Prep Time</strong>
+                        <span>{{ recipe.prep_time }} minutes</span>
+                    </div>
+                {% endif %}
+                {% if recipe.cook_time %}
+                    <div>
+                        <strong>Cook Time</strong>
+                        <span>{{ recipe.cook_time }} minutes</span>
+                    </div>
+                {% endif %}
+                {% if recipe.servings %}
+                    <div>
+                        <strong>Servings</strong>
+                        <span>{{ recipe.servings }}</span>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="recipe-details-actions">
+                <form method="post" action="{% url 'save_recipe' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="recipe_id" value="{{ recipe.id }}">
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button type="submit" class="recipe-primary-button">
+                        {% if recipe.is_saved %}
+                            ♥ Remove from My Recipes
+                        {% else %}
+                            ♡ Save Recipe
+                        {% endif %}
+                    </button>
+                </form>
+                {% if recipe.source_url %}
+                    <a href="{{ recipe.source_url }}" target="_blank" rel="noopener noreferrer" class="recipe-secondary-button">Original Recipe</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <section class="recipe-details-section">
+        <h2>Ingredients</h2>
+        {% if recipe.has_ingredient_data %}
+            <div class="recipe-match-summary">
+                <strong>{{ recipe.have }} of {{ recipe.total }} ingredients available</strong>
+                <span>{{ recipe.percent|floatformat:0 }}% Match</span>
+                <div class="ingredient-progress">
+                    <progress class="recipe-progress" value="{{ recipe.percent }}" max="100"></progress>
+                </div>
+                <p>Matches are based on ingredient names. Check your available quantities before cooking.</p>
+            </div>
+            <div class="recipe-ingredient-grid">
+                <div>
+                    <h3>Available Ingredients</h3>
+                    <ul class="recipe-ingredient-list available">
+                        {% for item in recipe.available_ingredients %}
+                            <li>
+                                <span>✓ {{ item.ingredient.name }}</span>
+                                <span class="ingredient-measurement">
+                                    {% if item.measurement %}
+                                        {{ item.measurement }}
+                                    {% elif item.quantity %}
+                                        {{ item.quantity|floatformat:"-2" }} {{ item.unit }}
+                                    {% endif %}
+                                </span>
+                            </li>
+                        {% empty %}
+                            <li>No matching ingredients in your inventory.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div>
+                    <h3>Missing Ingredients</h3>
+                    <ul class="recipe-ingredient-list missing">
+                        {% for item in recipe.missing_ingredients %}
+                            <li>
+                                <span>✕ {{ item.ingredient.name }}</span>
+                                <span class="ingredient-measurement">
+                                    {% if item.measurement %}
+                                        {{ item.measurement }}
+                                    {% elif item.quantity %}
+                                        {{ item.quantity|floatformat:"-2" }} {{ item.unit }}
+                                    {% endif %}
+                                </span>
+                            </li>
+                        {% empty %}
+                            <li>You have all listed ingredients!</li>
+                        {% endfor %}
+                    </ul>
+                    {% if recipe.missing_ingredients %}
+                        <form method="post" action="{% url 'add_missing_to_grocery' recipe.id %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                            <button type="submit" class="recipe-primary-button">Add Missing Ingredients to Grocery List</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        {% else %}
+            <p>Ingredient information is currently unavailable. Visit the original recipe for the complete ingredient list.</p>
+        {% endif %}
+    </section>
+    <section class="recipe-details-section">
+        <h2>Cooking Instructions</h2>
+        {% if recipe.instructions %}
+            <div class="recipe-instructions">{{ recipe.instructions|linebreaks }}</div>
+        {% else %}
+            <p>Cooking instructions are currently unavailable.</p>
+        {% endif %}
+        {% if recipe.source_url %}
+            <a href="{{ recipe.source_url }}" target="_blank" rel="noopener noreferrer" class="recipe-source-link">View Original Recipe</a>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

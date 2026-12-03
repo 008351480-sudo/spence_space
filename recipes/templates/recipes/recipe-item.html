@@ -22,7 +22,7 @@
         {% if show_match and recipe.has_ingredient_data %}
             <p class="recipe-match">{{ recipe.have }}/{{ recipe.total }} ingredients</p>
             <div class="ingredient-progress">
-                <div class="ingredient-progress-fill" style="width: {{ recipe.percent }}%;"></div>
+                <progress class="recipe-progress" value="{{ recipe.percent }}" max="100"></progress>
             </div>
             <p class="recipe-match">{{ recipe.percent }}% match</p>
         {% endif %}
