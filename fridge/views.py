@@ -5,9 +5,13 @@ from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_GET, require_POST
+from django.db import transaction
+from django.db.models import F
+from django.utils import timezone
+from datetime import timedelta
 
 from .barcodes import lookup_product, read_barcode_from_image
-from .forms import BarcodePhotoForm, FridgeForm, IngredientForm, ReceiptForm
+from .forms import BarcodePhotoForm, FridgeForm, IngredientForm, ReceiptForm, EditIngredientForm, UseIngredientForm
 from .models import Fridge, Ingredient, SavedRecipe
 from grocery.models import GroceryItem
 
@@ -101,30 +105,131 @@ def delete_fridge_view(request, fridge_id):
     messages.success(request, f"{fridge_name} has been deleted.")
     return redirect("my_fridges")
 
+
 @login_required
 def fridge_stock_view(request, fridge_id):
-    """fridge-stock.html - everything in the fridge."""
     fridge = get_fridge(request, fridge_id)
-    return render(
-        request,
-        "fridge/fridge-stock.html",
-        {"fridge": fridge, "ingredients": fridge.ingredients.all()},
-    )
+    all_ingredients = fridge.ingredients.all()
+    ingredients = all_ingredients
+    search = request.GET.get("search", "").strip()
+    sort = request.GET.get("sort", "expiration")
+    if search:
+        ingredients = ingredients.filter(name__icontains=search)
+    sort_options = {
+        "name": ["name", "id"],
+        "name_desc": ["-name", "id"],
+        "quantity": ["quantity", "name"],
+        "quantity_desc": ["-quantity", "name"],
+        "expiration": [F("expiration_date").asc(nulls_last=True), "name"],
+        "expiration_desc": [F("expiration_date").desc(nulls_last=True), "name"],
+        "newest": ["-added_at"],
+    }
+    if sort not in sort_options:
+        sort = "expiration"
+    ingredients = ingredients.order_by(*sort_options[sort])
+    today = timezone.localdate()
+    return render(request, "fridge/fridge-stock.html", {
+        "fridge": fridge,
+        "ingredients": ingredients,
+        "search": search,
+        "sort": sort,
+        "total_items": all_ingredients.count(),
+        "expired_count": all_ingredients.filter(expiration_date__lt=today).count(),
+        "expiring_count": all_ingredients.filter(
+            expiration_date__gte=today,
+            expiration_date__lte=today + timedelta(days=3),
+        ).count(),
+    })
 
 
 @login_required
-@require_POST
-def remove_ingredient_view(request, ingredient_id):
+def edit_ingredient_view(request, ingredient_id):
     ingredient = get_object_or_404(
         Ingredient,
         id=ingredient_id,
         fridge__household=get_household(request),
     )
+    fridge = ingredient.fridge
+    if request.method == "POST":
+        form = EditIngredientForm(
+            request.POST,
+            request.FILES,
+            instance=ingredient,
+        )
+        if form.is_valid():
+            form.save()
+            messages.success(request, f"Updated {ingredient.name}.")
+            return redirect("fridge_stock", fridge_id=fridge.id)
+    else:
+        form = EditIngredientForm(instance=ingredient)
+    return render(request, "fridge/edit-ingredient.html", {
+        "ingredient": ingredient,
+        "fridge": fridge,
+        "form": form,
+    })
+
+@login_required
+@transaction.atomic
+def use_ingredient_view(request, ingredient_id):
+    ingredient = get_object_or_404(
+        Ingredient.objects.select_for_update(),
+        id=ingredient_id,
+        fridge__household=get_household(request),
+    )
+    fridge = ingredient.fridge
+    if request.method == "POST":
+        form = UseIngredientForm(
+            request.POST,
+            ingredient=ingredient,
+        )
+        if form.is_valid():
+            quantity_used = form.cleaned_data["quantity"]
+            remaining = ingredient.quantity - quantity_used
+            ingredient_name = ingredient.name
+            if remaining == 0:
+                photo = ingredient.photo
+                ingredient.delete()
+                if photo:
+                    transaction.on_commit(lambda: photo.delete(save=False))
+                messages.success(
+                    request,
+                    f"Used all remaining {ingredient_name}.",
+                )
+            else:
+                ingredient.quantity = remaining
+                ingredient.save(update_fields=["quantity"])
+                messages.success(
+                    request,
+                    f"Used {quantity_used.normalize():f} {ingredient.unit} of {ingredient_name}.",
+                )
+            return redirect("fridge_stock", fridge_id=fridge.id)
+    else:
+        form = UseIngredientForm(ingredient=ingredient)
+    return render(request, "fridge/use-ingredient.html", {
+        "ingredient": ingredient,
+        "fridge": fridge,
+        "form": form,
+    })
+
+
+
+
+@login_required
+@require_POST
+@transaction.atomic
+def remove_ingredient_view(request, ingredient_id):
+    ingredient = get_object_or_404(
+        Ingredient.objects.select_for_update(),
+        id=ingredient_id,
+        fridge__household=get_household(request),
+    )
     fridge_id = ingredient.fridge_id
-    if ingredient.photo:
-        ingredient.photo.delete(save=False)
+    ingredient_name = ingredient.name
+    photo = ingredient.photo
     ingredient.delete()
-    messages.success(request, f"Removed {ingredient.name}.")
+    if photo:
+        transaction.on_commit(lambda: photo.delete(save=False))
+    messages.success(request, f"Removed {ingredient_name}.")
     return redirect("fridge_stock", fridge_id=fridge_id)
 
 
