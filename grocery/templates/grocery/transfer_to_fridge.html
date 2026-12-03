@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Transfer Grocery Items - Spence Space{% endblock %}
+
+{% block content %}
+<div class="manual-container bulk-manual-container">
+    <h2>Transfer to Refrigerator</h2>
+
+    <p>Select a refrigerator and review your purchased ingredients before transferring them.</p>
+
+    <form method="post" enctype="multipart/form-data" action="{% url 'transfer_to_fridge' %}" class="manual-form bulk-manual-form">
+        {% csrf_token %}
+
+        <input type="hidden" name="confirm_transfer" value="1">
+
+        {{ fridge_form.non_field_errors }}
+
+        <label for="{{ fridge_form.fridge.id_for_label }}">
+            Destination Refrigerator
+        </label>
+
+        {{ fridge_form.fridge }}
+        {{ fridge_form.fridge.errors }}
+
+        {{ formset.management_form }}
+        {{ formset.non_form_errors }}
+
+        {% for form in formset %}
+            <div class="bulk-ingredient-card">
+                <div class="bulk-ingredient-header">
+                    <h3>Ingredient {{ forloop.counter }}</h3>
+                </div>
+
+                {{ form.purchased_id }}
+                {{ form.purchased_id.errors }}
+                {{ form.non_field_errors }}
+
+                <label for="{{ form.name.id_for_label }}">Ingredient Name</label>
+                {{ form.name }}
+                {{ form.name.errors }}
+
+                <div class="bulk-quantity-row">
+                    <div>
+                        <label for="{{ form.quantity.id_for_label }}">Quantity</label>
+                        {{ form.quantity }}
+                        {{ form.quantity.errors }}
+                    </div>
+
+                    <div>
+                        <label for="{{ form.unit.id_for_label }}">Measurement Unit</label>
+                        {{ form.unit }}
+                        {{ form.unit.errors }}
+                    </div>
+                </div>
+
+                <label for="{{ form.expiration_date.id_for_label }}">
+                    Expiration Date (Optional)
+                </label>
+
+                {{ form.expiration_date }}
+                {{ form.expiration_date.errors }}
+
+                <label for="{{ form.photo.id_for_label }}">Photo (Optional)</label>
+                {{ form.photo }}
+                {{ form.photo.errors }}
+            </div>
+        {% endfor %}
+
+        <p class="bulk-ingredient-count">
+            {{ formset.total_form_count }} item(s) selected for transfer.
+        </p>
+
+        <p class="inventory-note">
+            Transferred items will be removed from your purchased list.
+        </p>
+
+        <button type="submit" class="save-all-ingredients">
+            Confirm Transfer
+        </button>
+
+        <a href="{% url 'grocery_list' %}" class="inventory-cancel">
+            Cancel
+        </a>
+    </form>
+</div>
+{% endblock %}

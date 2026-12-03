@@ -1,80 +1,250 @@
 {% extends "base.html" %}
-{% comment %}Django version of scan-receipt.html{% endcomment %}
 
-{% block title %}Scan Receipt{% endblock %}
-
-{% block head %}
-    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-{% endblock %}
+{% block title %}Scan Receipt - Spence Space{% endblock %}
 
 {% block content %}
-        <div class="receipt-page">
+<div class="receipt-page">
+    <h2>Scan Receipt</h2>
+    <p>Upload or capture a receipt to add ingredients to {{ fridge.name }}.</p>
 
-            <h2>Scan Receipt</h2>
-            <p>Upload a receipt to add ingredients to {{ fridge.name }}.</p>
+    <div class="receipt-upload-card">
+        <form id="receipt-form" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
 
-            <div class="receipt-upload-card">
+            <div class="receipt-upload-area">
+                <h3>Upload Your Receipt</h3>
+                <p>Choose a clear photo of your receipt.</p>
 
-                <form method="post" enctype="multipart/form-data">
-                    {% csrf_token %}
+                <label for="receipt-file" class="receipt-file-button">
+                    Choose File
+                </label>
 
-                    <div class="receipt-upload-area">
+                <input type="file"
+                    id="receipt-file"
+                    name="receipt"
+                    accept="image/*"
+                    required>
 
-                        <i data-lucide="receipt-text"></i>
+                <p id="receipt-file-name">No file selected</p>
 
-                        <h3>Upload Your Receipt</h3>
+                {{ form.receipt.errors }}
 
-                        <p>Choose a photo of your receipt from your device.</p>
-
-                        <label for="receipt-file" class="receipt-file-button">
-                            <i data-lucide="upload"></i>
-                            Choose File
-                        </label>
-
-                        <input type="file"
-                            id="receipt-file"
-                            name="receipt"
-                            accept="image/*"
-                            required>
-
-                        <p class="receipt-file-name" id="receipt-file-name">
-                            No file selected
-                        </p>
-
-                        <small>JPG, PNG or WebP</small>
-
-                    </div>
-
-                    <div class="receipt-upload-footer">
-
-                        <span>Step 1 of 2: Upload Receipt</span>
-
-                        <button type="submit" class="receipt-continue">
-                            Continue →
-                        </button>
-
-                    </div>
-
-                </form>
-
+                <small>JPG, PNG or WebP - Maximum 10 MB</small>
             </div>
 
-            <p class="receipt-tip">
-                <i data-lucide="lightbulb"></i>
-                Tip: Make sure the receipt is clear, well-lit, and all items are visible.
+            <div class="receipt-camera-section">
+                <h3>Or Capture a Receipt</h3>
+
+                <video id="receipt-camera" autoplay playsinline hidden></video>
+                <canvas id="receipt-canvas" hidden></canvas>
+                <img id="receipt-preview" alt="Receipt preview" hidden>
+
+                <div class="receipt-camera-actions">
+                    <button type="button" id="start-camera">
+                        Start Camera
+                    </button>
+
+                    <button type="button" id="capture-receipt" disabled>
+                        Capture Receipt
+                    </button>
+
+                    <button type="button" id="stop-camera" disabled>
+                        Stop Camera
+                    </button>
+                </div>
+
+                <p id="camera-message" aria-live="polite"></p>
+            </div>
+
+            <div class="receipt-upload-footer">
+                <span>Step 1 of 2: Scan Receipt</span>
+
+                <button type="submit" id="process-receipt" class="receipt-continue">
+                    Process Receipt
+                </button>
+            </div>
+
+            <p id="receipt-processing-message" aria-live="polite" hidden>
+                Processing receipt. Please wait...
             </p>
 
-        </div>
+            <a href="{% url 'add_ingredients' fridge.id %}" class="inventory-cancel">
+                Cancel
+            </a>
+        </form>
+    </div>
+
+    <p class="receipt-tip">
+        Tip: Make sure the receipt is clear, well-lit, and all items are visible.
+    </p>
+</div>
 {% endblock %}
 
 {% block scripts %}
-    <script>
-        lucide.createIcons();
+<script>
+    const form = document.getElementById("receipt-form");
+    const fileInput = document.getElementById("receipt-file");
+    const fileName = document.getElementById("receipt-file-name");
+    const video = document.getElementById("receipt-camera");
+    const canvas = document.getElementById("receipt-canvas");
+    const preview = document.getElementById("receipt-preview");
+    const cameraMessage = document.getElementById("camera-message");
+    const startButton = document.getElementById("start-camera");
+    const captureButton = document.getElementById("capture-receipt");
+    const stopButton = document.getElementById("stop-camera");
+    const processButton = document.getElementById("process-receipt");
+    const processingMessage = document.getElementById("receipt-processing-message");
 
-        // Show the name of the picked file
-        document.getElementById("receipt-file").addEventListener("change", event => {
-            const file = event.target.files[0];
-            document.getElementById("receipt-file-name").textContent = file ? file.name : "No file selected";
-        });
-    </script>
+    let cameraStream = null;
+    let previewUrl = null;
+
+    function showPreview(file) {
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+        }
+
+        preview.hidden = true;
+        preview.removeAttribute("src");
+        previewUrl = null;
+
+        if (!file) {
+            fileName.textContent = "No file selected";
+            return;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+            fileInput.value = "";
+            fileName.textContent = "No file selected";
+            cameraMessage.textContent = "The image must not exceed 10 MB.";
+            return;
+        }
+
+        previewUrl = URL.createObjectURL(file);
+        preview.src = previewUrl;
+        preview.hidden = false;
+        fileName.textContent = file.name;
+        cameraMessage.textContent = "";
+    }
+
+    function stopCamera() {
+        if (cameraStream) {
+            cameraStream.getTracks().forEach(track => track.stop());
+            cameraStream = null;
+        }
+
+        video.srcObject = null;
+        video.hidden = true;
+        startButton.disabled = false;
+        captureButton.disabled = true;
+        stopButton.disabled = true;
+    }
+
+    fileInput.addEventListener("change", () => {
+        stopCamera();
+        showPreview(fileInput.files[0]);
+    });
+
+    startButton.addEventListener("click", async () => {
+        if (!navigator.mediaDevices?.getUserMedia) {
+            cameraMessage.textContent =
+                "Camera access is unavailable. Upload a receipt instead.";
+            return;
+        }
+
+        startButton.disabled = true;
+
+        try {
+            cameraStream = await navigator.mediaDevices.getUserMedia({
+                video: {
+                    facingMode: { ideal: "environment" }
+                },
+                audio: false
+            });
+
+            video.srcObject = cameraStream;
+            video.hidden = false;
+
+            await video.play();
+
+            captureButton.disabled = false;
+            stopButton.disabled = false;
+
+            cameraMessage.textContent =
+                "Position your receipt in front of the camera.";
+
+        } catch (error) {
+            stopCamera();
+
+            cameraMessage.textContent =
+                "Unable to access the camera. Check your browser permissions.";
+        }
+    });
+
+    captureButton.addEventListener("click", () => {
+        if (!cameraStream || !video.videoWidth || !video.videoHeight) {
+            cameraMessage.textContent = "The camera is not ready.";
+            return;
+        }
+
+        captureButton.disabled = true;
+
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+
+        canvas.getContext("2d").drawImage(video, 0, 0);
+
+        canvas.toBlob(blob => {
+            if (!blob) {
+                cameraMessage.textContent = "Unable to capture receipt.";
+                captureButton.disabled = !cameraStream;
+                return;
+            }
+
+            try {
+                const file = new File(
+                    [blob],
+                    "captured_receipt.jpg",
+                    { type: "image/jpeg" }
+                );
+
+                const transfer = new DataTransfer();
+                transfer.items.add(file);
+                fileInput.files = transfer.files;
+
+                stopCamera();
+                showPreview(file);
+
+                if (fileInput.files.length) {
+                    cameraMessage.textContent =
+                        "Receipt captured. Select Process Receipt to continue.";
+                }
+
+            } catch (error) {
+                stopCamera();
+                cameraMessage.textContent =
+                    "Camera capture is unsupported. Upload a receipt instead.";
+            }
+        }, "image/jpeg", 0.9);
+    });
+
+    stopButton.addEventListener("click", () => {
+        stopCamera();
+        cameraMessage.textContent = "Camera stopped.";
+    });
+
+    form.addEventListener("submit", () => {
+        stopCamera();
+        processButton.disabled = true;
+        processButton.textContent = "Processing...";
+        processingMessage.hidden = false;
+    });
+
+    window.addEventListener("pagehide", () => {
+        stopCamera();
+
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+        }
+    });
+</script>
 {% endblock %}

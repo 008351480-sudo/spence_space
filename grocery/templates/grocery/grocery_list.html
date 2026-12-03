@@ -1,116 +1,329 @@
-{% extends "accounts/base.html" %}
-{% load static %}
-{% block title %}Grocery List{% endblock %}
-{% block extra_css %}
-    <link rel="stylesheet" href="{% static 'recipes/css/style.css' %}">
-{% endblock %}
+{% extends "base.html" %}
+
+{% block title %}Grocery List - Spence Space{% endblock %}
 
 {% block content %}
-<div class="grocery-page">
-    <header class="site-header">
-        <a href="index.html">
-            <img src="{% static 'recipes/images/Transparent-Logo.png' %}"
-                alt="Spence Space Logo"
-                class="site-logo">
-        </a>
-    </header>
-
-    <nav class="navbar">
-        <a href="{% url 'fridge' %}">My Fridges</a>
-        <a href="{% url 'discover' %}">Discover</a>
-        <a href="{% url 'grocery_list' %}">Grocery List</a>
-        <a href="/recipes.html">My Recipes</a>
-    </nav>
-
-    <div class="dashboard">
-
+<div class="grocery-container">
+    <div class="grocery-heading">
         <h1>Grocery List</h1>
-
-        <p>Logged in as: {{ request.user.username }}</p>
-
-    <h2>Add Item</h2>
-
-    <form method="POST">
-        {%csrf_token %}
-
-        {{ form.as_p }}
-
-        <button type="submit" class="btn-primary">Add Item</button>
-    </form>
-
-    <h2>Items</h2>
-
-    <ul>
-        {% for item in items %}
-
-            <li>
-                {{ item.name }} - Quantity: {{ item.quantity }}
-
-                <form method="POST"
-                    action="{% url 'update_quantity' item.id %}"
-                    style="display: inline;">
-            
-                   {% csrf_token %}
-
-                   <input type="number"
-                          name="quantity"
-                          value="{{ item.quantity }}"
-                          min="1">
-
-                   <button type="submit">Change Quantity</button>
-                </form>
-
-                <form method="POST"
-                      action="{% url 'mark_bought' item.id %}"
-                      style="display: inline;">
-                    
-                    {% csrf_token %}
-
-                    <button type="submit">Bought</button>
-                </form>
-
-
-                <form method="POST"
-                      action="{% url 'remove_item' item.id %}"
-                      style="display: inline;">
-                    
-                    {% csrf_token %}
-
-                    <button type="submit">Remove</button>
-                </form>
-            </li>
-
-        {% empty %}
-
-            <li>No items in your grocery list.</li>
-
-        {% endfor %}
-    </ul>
-
-    <h2>Previously Bought</h2>
-
-    <ul>
-        {% for purchased_item in purchased_items %}
-
-            <li>
-                {{ purchased_item.name }} -
-
-                <form method="POST"
-                      action="{% url 'add_again' purchased_item.id %}"
-                      style="display: inline;">
-                    
-                    {% csrf_token %}
-
-                    <button type="submit" class="btn-secondary">Add Again</button>
-                </form>
-            </li>
-
-        {% empty %}
-
-            <li>No previously bought items.</li>
-
-        {% endfor %}
-    </ul>
+        <p>Manage your household's grocery items.</p>
     </div>
+
+    <div class="grocery-stats">
+        <div class="grocery-stat-card">
+            <h3>Total Items</h3>
+            <span>{{ total_count }}</span>
+        </div>
+
+        <div class="grocery-stat-card">
+            <h3>To Buy</h3>
+            <span>{{ remaining_count }}</span>
+        </div>
+
+        <div class="grocery-stat-card">
+            <h3>Purchased</h3>
+            <span>{{ purchased_count }}</span>
+        </div>
+    </div>
+
+    <div class="grocery-progress-section">
+        <div class="grocery-progress-heading">
+            <h3>Shopping Progress</h3>
+            <span>{{ progress }}%</span>
+        </div>
+        <progress class="grocery-progress" value="{{ progress }}" max="100"></progress>
+    </div>
+
+    <section class="grocery-section">
+        <h2>Add Grocery Items</h2>
+
+        <form method="post" class="grocery-add-form">
+            {% csrf_token %}
+            {{ formset.management_form }}
+            {{ formset.non_form_errors }}
+
+            <div id="grocery-forms">
+                {% for form in formset %}
+                    <div class="grocery-entry-row" {% if form.DELETE.value %}hidden{% endif %}>
+                        <div hidden>{{ form.DELETE }}</div>
+                        {{ form.non_field_errors }}
+
+                        <div class="grocery-entry-field">
+                            <label for="{{ form.name.id_for_label }}">Item Name</label>
+                            {{ form.name }}
+                            {{ form.name.errors }}
+                        </div>
+
+                        <div class="grocery-entry-field">
+                            <label for="{{ form.quantity.id_for_label }}">Quantity</label>
+                            {{ form.quantity }}
+                            {{ form.quantity.errors }}
+                        </div>
+
+                        <div class="grocery-entry-field">
+                            <label for="{{ form.unit.id_for_label }}">Measurement Unit</label>
+                            {{ form.unit }}
+                            {{ form.unit.errors }}
+                        </div>
+
+                        <button type="button" class="grocery-remove-row">Remove</button>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="grocery-add-actions">
+                <button type="button" id="add-grocery-row" class="grocery-secondary-button">
+                    + Add Another Item
+                </button>
+
+                <button type="submit" class="grocery-primary-button">
+                    Add All Items
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <section class="grocery-section">
+        <h2>To Buy ({{ remaining_count }})</h2>
+
+        <div class="grocery-items">
+            {% for item in items %}
+                <div class="grocery-item-card">
+                    <div class="grocery-item-info">
+                        <h3>{{ item.name }}</h3>
+                        <p>{{ item.display_quantity }} {{ item.get_unit_display }}</p>
+                    </div>
+
+                    <div class="grocery-item-actions">
+                        <form method="post" action="{% url 'mark_bought' item.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="grocery-primary-button">
+                                Mark Purchased
+                            </button>
+                        </form>
+
+                        <a href="{% url 'edit_grocery_item' item.id %}" class="grocery-secondary-button">
+                            Edit
+                        </a>
+
+                        <form method="post" action="{% url 'remove_item' item.id %}" onsubmit="return confirm('Remove this grocery item?');">
+                            {% csrf_token %}
+                            <button type="submit" class="grocery-danger-button">
+                                Remove
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="grocery-empty">Your grocery list is empty.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="grocery-section">
+        <h2>Purchased ({{ purchased_count }})</h2>
+
+        {% if purchased_items %}
+            <form method="post" action="{% url 'transfer_to_fridge' %}" id="grocery-transfer-form">
+                {% csrf_token %}
+            </form>
+
+            <div class="grocery-transfer-toolbar">
+                <label class="grocery-select-label">
+                    <input type="checkbox" id="select-all-purchased">
+                    Select All
+                </label>
+
+                <span id="selected-purchased-count">0 selected</span>
+
+                <button type="submit" form="grocery-transfer-form" id="transfer-selected-button" class="grocery-primary-button" disabled>
+                    Transfer to Refrigerator
+                </button>
+            </div>
+        {% endif %}
+
+        <div class="grocery-items">
+            {% for item in purchased_items %}
+                <div class="grocery-item-card purchased-item-card">
+                    <input type="checkbox"
+                           name="selected_items"
+                           value="{{ item.id }}"
+                           form="grocery-transfer-form"
+                           class="purchased-checkbox"
+                           aria-label="Select {{ item.name }}">
+
+                    <div class="grocery-item-info">
+                        <h3>{{ item.name }}</h3>
+                        <p>{{ item.display_quantity }} {{ item.get_unit_display }}</p>
+                    </div>
+
+                    <div class="grocery-item-actions">
+                        <form method="post" action="{% url 'unmark_bought' item.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="grocery-secondary-button">
+                                Unmark
+                            </button>
+                        </form>
+
+                        <form method="post" action="{% url 'add_again' item.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="grocery-secondary-button">
+                                Add Again
+                            </button>
+                        </form>
+
+                        <a href="{% url 'edit_purchased_item' item.id %}" class="grocery-secondary-button">
+                            Edit
+                        </a>
+
+                        <form method="post" action="{% url 'remove_purchased_item' item.id %}" onsubmit="return confirm('Remove this purchased item?');">
+                            {% csrf_token %}
+                            <button type="submit" class="grocery-danger-button">
+                                Remove
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="grocery-empty">No purchased items yet.</p>
+            {% endfor %}
+        </div>
+    </section>
 </div>
+
+<template id="empty-grocery-form">
+    <div class="grocery-entry-row">
+        <div hidden>{{ formset.empty_form.DELETE }}</div>
+
+        <div class="grocery-entry-field">
+            <label for="{{ formset.empty_form.name.id_for_label }}">Item Name</label>
+            {{ formset.empty_form.name }}
+        </div>
+
+        <div class="grocery-entry-field">
+            <label for="{{ formset.empty_form.quantity.id_for_label }}">Quantity</label>
+            {{ formset.empty_form.quantity }}
+        </div>
+
+        <div class="grocery-entry-field">
+            <label for="{{ formset.empty_form.unit.id_for_label }}">Measurement Unit</label>
+            {{ formset.empty_form.unit }}
+        </div>
+
+        <button type="button" class="grocery-remove-row">Remove</button>
+    </div>
+</template>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const groceryForms = document.getElementById("grocery-forms");
+    const totalForms = document.getElementById("id_groceries-TOTAL_FORMS");
+    const addRowButton = document.getElementById("add-grocery-row");
+    const emptyForm = document.getElementById("empty-grocery-form");
+
+    function activeRows() {
+        return Array.from(groceryForms.querySelectorAll(".grocery-entry-row"))
+            .filter(row => !row.hidden);
+    }
+
+    function updateRows() {
+        const rows = activeRows();
+
+        rows.forEach(row => {
+            row.querySelector(".grocery-remove-row").disabled = rows.length <= 1;
+
+            ["name", "quantity", "unit"].forEach(field => {
+                const input = row.querySelector(`[name$="-${field}"]`);
+                if (input) input.required = true;
+            });
+        });
+
+        addRowButton.disabled = rows.length >= 50;
+    }
+
+    function disableRemovedRow(row) {
+        row.querySelector('[name$="-DELETE"]').checked = true;
+
+        row.querySelectorAll("input, select").forEach(input => {
+            if (!input.name.endsWith("-DELETE")) {
+                input.required = false;
+                input.disabled = true;
+            }
+        });
+
+        row.hidden = true;
+    }
+
+    addRowButton.addEventListener("click", () => {
+        if (activeRows().length >= 50) return;
+
+        const removedRow = groceryForms.querySelector(".grocery-entry-row[hidden]");
+
+        if (removedRow) {
+            const index = removedRow.querySelector('[name$="-DELETE"]').name.split("-")[1];
+            removedRow.outerHTML = emptyForm.innerHTML.replace(/__prefix__/g, index);
+        } else {
+            const index = Number(totalForms.value);
+
+            groceryForms.insertAdjacentHTML(
+                "beforeend",
+                emptyForm.innerHTML.replace(/__prefix__/g, index)
+            );
+
+            totalForms.value = index + 1;
+        }
+
+        updateRows();
+    });
+
+    groceryForms.addEventListener("click", event => {
+        const button = event.target.closest(".grocery-remove-row");
+
+        if (!button || activeRows().length <= 1) return;
+
+        disableRemovedRow(button.closest(".grocery-entry-row"));
+        updateRows();
+    });
+
+    groceryForms.querySelectorAll(".grocery-entry-row[hidden]").forEach(disableRemovedRow);
+
+    updateRows();
+
+    const selectAll = document.getElementById("select-all-purchased");
+    const purchasedCheckboxes = Array.from(document.querySelectorAll(".purchased-checkbox"));
+    const transferButton = document.getElementById("transfer-selected-button");
+    const selectedCount = document.getElementById("selected-purchased-count");
+
+    function updateSelection() {
+        const count = purchasedCheckboxes.filter(checkbox => checkbox.checked).length;
+
+        if (!selectAll) return;
+
+        selectedCount.textContent = count > 50
+            ? `${count} selected — maximum 50`
+            : `${count} selected`;
+
+        transferButton.disabled = count === 0 || count > 50;
+
+        selectAll.checked = count === purchasedCheckboxes.length;
+        selectAll.indeterminate = count > 0 && count < purchasedCheckboxes.length;
+    }
+
+    if (selectAll) {
+        selectAll.addEventListener("change", () => {
+            purchasedCheckboxes.forEach(checkbox => {
+                checkbox.checked = selectAll.checked;
+            });
+
+            updateSelection();
+        });
+
+        purchasedCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener("change", updateSelection);
+        });
+
+        updateSelection();
+    }
+</script>
 {% endblock %}

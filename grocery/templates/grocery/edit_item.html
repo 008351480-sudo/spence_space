@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Grocery Item - Spence Space{% endblock %}
+
+{% block content %}
+<div class="manual-container">
+    {% if purchased %}
+        <h2>Edit Purchased Item</h2>
+    {% else %}
+        <h2>Edit Grocery Item</h2>
+    {% endif %}
+
+    <p>Update the information for {{ item.name }}.</p>
+
+    <form method="post" class="manual-form">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <label for="{{ form.name.id_for_label }}">Item Name</label>
+        {{ form.name }}
+        {{ form.name.errors }}
+
+        <label for="{{ form.quantity.id_for_label }}">Quantity</label>
+        {{ form.quantity }}
+        {{ form.quantity.errors }}
+
+        <label for="{{ form.unit.id_for_label }}">Measurement Unit</label>
+        {{ form.unit }}
+        {{ form.unit.errors }}
+
+        <button type="submit">Save Changes</button>
+
+        <a href="{% url 'grocery_list' %}" class="inventory-cancel">
+            Cancel
+        </a>
+    </form>
+</div>
+{% endblock %}

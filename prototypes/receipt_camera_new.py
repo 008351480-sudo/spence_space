@@ -34,7 +34,7 @@ while True:
         break
     elif key == 27:  # ESC key to exit
         print("Exiting...")
-        break 
+        break
 vidcap.release()
 cv2.destroyAllWindows()
 if captured_frame is None:
@@ -56,7 +56,7 @@ enhanced_frame = clahe.apply(resized_frame)
 
     ##_, threshold_frame = cv2.threshold(enhanced_frame, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU) ## applies thresholding to improve OCR accuracy
 
-        
+
 
 text=pytesseract.image_to_string(enhanced_frame, lang='eng', config='--oem 3 --psm 6')
 clean_text = text.replace("\x0c", "").strip()

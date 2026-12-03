@@ -1,0 +1,1715 @@
+/* Extra styles for things the Django version needs that the
+   original pages didn't have (errors, messages, log out, photos).
+   style.css is a copy of the main one and isn't changed. */
+
+/* Household / Log Out in the top right */
+.account-links {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+}
+.account-links form {
+    margin: 0;
+}
+.account-link {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: var(--light-teal);
+    color: var(--dark-green);
+    border: 1px solid var(--dark-teal);
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    font-family: inherit;
+}
+.account-link:hover {
+    background-color: var(--dark-teal);
+    color: white;
+}
+
+/* Success / error messages */
+.site-messages {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+.site-message {
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--dark-teal);
+    background-color: #E1EFDF;
+    color: var(--dark-green);
+    text-align: center;
+}
+.site-message.error {
+    border-color: #b3261e;
+    background-color: #fdecea;
+    color: #b3261e;
+}
+.form-error {
+    color: #b3261e;
+    font-size: 13px;
+    margin: 4px 0 0;
+}
+.form-hint {
+    color: #647474;
+    font-size: 12px;
+    margin: 4px 0 0;
+}
+
+/* Household section on the sign up page */
+.household-choice {
+    margin-top: 20px;
+    border: 1px solid var(--dark-teal);
+    border-radius: 6px;
+    padding: 10px 15px 15px;
+    display: flex;
+    flex-direction: column;
+}
+.household-choice legend {
+    color: var(--dark-teal);
+    font-weight: bold;
+    padding: 0 5px;
+}
+.household-choice .radio-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0;
+}
+.signup-form .household-choice input[type="radio"] {
+    width: auto;
+}
+
+/* My Fridges list */
+.fridge-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+.fridges .fridge-list a {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 160px;
+}
+.fridge-location {
+    font-weight: normal;
+    font-size: 13px;
+}
+
+/* File inputs and photo previews */
+.manual-form input[type="file"],
+.barcode-form input[type="file"],
+.barcode-photo-upload input[type="file"] {
+    background-color: white;
+    border: 1px solid var(--dark-teal);
+    border-radius: 6px;
+}
+.barcode-photo-upload {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    margin-bottom: 10px;
+}
+.barcode-photo-upload label {
+    margin-bottom: 5px;
+}
+.barcode-photo-upload input {
+    padding: 10px;
+}
+.photo-preview {
+    max-width: 160px;
+    margin-top: 10px;
+    border-radius: 6px;
+}
+
+/* Camera inside the dashed scanner box */
+.barcode-scanner {
+    flex-direction: column;
+    overflow: hidden;
+}
+#camera {
+    width: 100%;
+}
+
+/* Fridge stock table */
+.stock-photo {
+    width: 45px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 6px;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+.stock-table .expired {
+    color: #b3261e;
+    font-weight: bold;
+}
+.remove-button {
+    padding: 6px 12px;
+}
+.empty-stock {
+    margin-top: 30px;
+    color: var(--dark-teal);
+}
+
+/* Saved recipe heart */
+.save-recipe-button.saved {
+    background-color: var(--dark-teal);
+    color: white;
+}
+.recipe-image-container form {
+    margin: 0;
+}
+.no-recipes {
+    color: var(--dark-teal);
+    padding: 20px 5px;
+}
+.cuisine-grid form {
+    margin: 0;
+}
+.cuisine-grid button.active {
+    background-color: var(--dark-teal);
+    color: white;
+}
+
+/* Household page */
+.household-container {
+    width: 500px;
+    max-width: 90%;
+    margin: 40px auto;
+    text-align: center;
+}
+.member-list {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+}
+.member-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--dark-teal);
+}
+.member-role {
+    color: var(--dark-teal);
+}
+.invite-box {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: white;
+    border: 1px solid var(--dark-teal);
+    border-radius: 8px;
+}
+.invite-code {
+    display: inline-block;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    padding: 6px 14px;
+    border: 2px dashed var(--dark-teal);
+    border-radius: 6px;
+    color: var(--dark-green);
+}
+
+/* Grocery list */
+.grocery-add-form {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+    text-align: left;
+}
+.grocery-add-form label {
+    display: block;
+    margin-bottom: 5px;
+}
+.grocery-add-form input {
+    padding: 10px;
+    box-sizing: border-box;
+}
+.grocery-add-form input[type="number"] {
+    width: 90px;
+}
+.grocery-add-form button {
+    padding: 10px 20px;
+}
+.inline-form {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+.quantity-input {
+    width: 60px;
+    padding: 6px;
+}
+.small-button {
+    padding: 6px 12px;
+}
+.grocery-actions {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+.grocery-actions form {
+    margin: 0;
+}
+.previously-bought-title {
+    margin-top: 40px;
+}
+
+/* "+ Grocery List" under Recipes You Can Make */
+.add-missing-button {
+    margin-top: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    width: 100%;
+}
+.recipe-item form {
+    margin: 0;
+}
+
+/* Phones */
+@media (max-width: 700px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+    .account-links,
+    .login-button {
+        position: static;
+        justify-content: center;
+        margin: 15px auto 0;
+        width: fit-content;
+    }
+    .login-button {
+        display: block;
+    }
+    .fridge-actions {
+        flex-wrap: wrap;
+    }
+    .login-container,
+    .signup-container,
+    .reset-container,
+    .new-password-container,
+    .manual-container,
+    .barcode-container {
+        width: auto;
+        max-width: 350px;
+        padding: 0 16px;
+    }
+}
+
+
+.remove-member-button,
+.leave-household-button {
+    background-color: #b94a48;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.remove-member-button:hover,
+.leave-household-button:hover {
+    background-color: #963b39;
+}
+.member-list li {
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.member-list form {
+    margin: 0;
+}
+.leave-household-box {
+    margin-top: 30px;
+    padding: 20px;
+    border: 1px solid #b94a48;
+    border-radius: 10px;
+}
+.leave-household-box h3 {
+    color: #b94a48;
+}
+.household-setup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 25px;
+}
+.household-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.household-options label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.household-setup-form input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    margin-top: 8px;
+}
+.household-setup-form button {
+    background-color: #477e80;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px;
+    cursor: pointer;
+}
+.household-setup-form button:hover {
+    background-color: #356365;
+}
+.household-setup-form .errorlist {
+    color: #b94a48;
+}
+.household-setup-form [hidden] {
+    display: none;
+}
+
+.fridge-location-label {
+    text-align: center;
+    color: #666;
+}
+.fridge-management {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 20px;
+    border-top: 1px solid #ccc;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.fridge-management form {
+    margin: 0;
+}
+.edit-fridge-button,
+.delete-fridge-button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 16px;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+.edit-fridge-button {
+    background-color: #477e80;
+}
+.edit-fridge-button:hover {
+    background-color: #356365;
+}
+.delete-fridge-button {
+    background-color: #b94a48;
+}
+.delete-fridge-button:hover {
+    background-color: #963b39;
+}
+.cancel-fridge-edit {
+    display: block;
+    text-align: center;
+    color: #477e80;
+    margin-top: 10px;
+}
+
+.inventory-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.inventory-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    color: #333;
+    text-align: center;
+}
+
+.inventory-stat span {
+    font-size: 14px;
+}
+
+.inventory-stat strong {
+    font-size: 28px;
+}
+
+.stat-expiring strong {
+    color: #b7791f;
+}
+
+.stat-expired strong {
+    color: #c0392b;
+}
+
+.inventory-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.inventory-filter input,
+.inventory-filter select,
+.manual-form select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.inventory-filter input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.manual-form select {
+    width: 100%;
+}
+
+.inventory-filter button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #477e80;
+    color: white;
+    cursor: pointer;
+}
+
+.inventory-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: 20px;
+}
+
+.inventory-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.inventory-actions form {
+    margin: 0;
+}
+
+.inventory-actions .inventory-action {
+    display: inline-block;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 13px;
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+}
+
+.inventory-actions .use-button {
+    background: #477e80;
+}
+
+.inventory-actions .edit-button {
+    background: #64748b;
+}
+
+.inventory-actions .remove-button {
+    background: #b94a48;
+}
+
+.inventory-action:hover {
+    opacity: 0.85;
+}
+
+.inventory-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-fresh {
+    background: #e5f3e8;
+    color: #28743c;
+}
+
+.status-expiring {
+    background: #fff1d6;
+    color: #95620c;
+}
+
+.status-expired {
+    background: #fce4e4;
+    color: #b42318;
+}
+
+.status-unknown {
+    background: #ededed;
+    color: #555;
+}
+
+.inventory-cancel {
+    display: inline-block;
+    padding: 10px 15px;
+    text-align: center;
+    text-decoration: none;
+    color: #477e80;
+    font-weight: 600;
+}
+
+.inventory-cancel:hover {
+    text-decoration: underline;
+}
+
+.inventory-preview {
+    display: block;
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 15px auto;
+}
+
+.inventory-available {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #f5f5f5;
+    color: #333;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.inventory-available strong {
+    font-size: 24px;
+}
+
+.inventory-note {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .inventory-stats {
+        gap: 8px;
+    }
+
+    .inventory-stat {
+        padding: 12px 6px;
+    }
+
+    .inventory-stat span {
+        font-size: 11px;
+    }
+
+    .inventory-stat strong {
+        font-size: 22px;
+    }
+
+    .inventory-filter input,
+    .inventory-filter select {
+        width: 100%;
+    }
+}
+.recipe-image-placeholder {
+    width: 100%;
+    height: 240px;
+    background: #E1EFDF;
+    color: #527F80;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: bold;
+}
+
+.recipe-results-summary {
+    text-align: center;
+    color: #527F80;
+    margin: 15px 0 30px;
+}
+
+.recipe-section-description {
+    color: #647474;
+    margin: 10px 0 20px;
+    line-height: 1.5;
+}
+
+.save-recipe-button.saved {
+    background: #527F80;
+    color: white;
+}
+
+.recipe-details-container,
+.saved-recipes-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.recipe-back-link {
+    display: inline-block;
+    color: #527F80;
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.recipe-back-link:hover {
+    text-decoration: underline;
+}
+
+.recipe-details-header {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 35px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.recipe-details-image img,
+.recipe-details-image .recipe-image-placeholder {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.recipe-details-info h1 {
+    color: #263B3B;
+    margin: 0 0 10px;
+}
+
+.recipe-cuisine {
+    color: #527F80;
+    font-weight: bold;
+}
+
+.recipe-metadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.recipe-metadata div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #E1EFDF;
+    padding: 15px 20px;
+    border-radius: 8px;
+    color: #263B3B;
+}
+
+.recipe-details-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.recipe-primary-button,
+.recipe-secondary-button {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 1px solid #527F80;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.recipe-primary-button {
+    background: #527F80;
+    color: white;
+}
+
+.recipe-secondary-button {
+    background: #9CCCCC;
+    color: #263B3B;
+}
+
+.recipe-primary-button:hover,
+.recipe-secondary-button:hover {
+    background: #263B3B;
+    color: white;
+}
+
+.recipe-details-section {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-top: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.recipe-details-section h2 {
+    color: #527F80;
+    margin-top: 0;
+}
+
+.recipe-match-summary {
+    background: #F0F6F1;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.recipe-match-summary strong {
+    color: #263B3B;
+}
+
+.recipe-match-summary span {
+    float: right;
+    color: #527F80;
+    font-weight: bold;
+}
+
+.recipe-match-summary .ingredient-progress {
+    height: 12px;
+    margin-top: 15px;
+}
+
+.recipe-match-summary p {
+    color: #647474;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.recipe-ingredient-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.recipe-ingredient-grid h3 {
+    color: #263B3B;
+}
+
+.recipe-ingredient-list {
+    list-style: none;
+    padding: 0;
+}
+
+.recipe-ingredient-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+}
+
+.recipe-ingredient-list.available li {
+    background: #E1EFDF;
+    color: #32643C;
+}
+
+.recipe-ingredient-list.missing li {
+    background: #FBE8E8;
+    color: #9C3535;
+}
+
+.ingredient-measurement {
+    font-size: 13px;
+    font-weight: bold;
+    text-align: right;
+}
+
+.recipe-instructions {
+    line-height: 1.8;
+    color: #263B3B;
+}
+
+.recipe-source-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #527F80;
+    font-weight: bold;
+}
+
+.saved-recipes-container h1 {
+    color: #263B3B;
+}
+
+.saved-recipes-stats {
+    display: flex;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.saved-recipes-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 200px;
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #9CCCCC;
+    color: #527F80;
+}
+
+.saved-recipes-stat strong {
+    font-size: 32px;
+    color: #263B3B;
+}
+
+.saved-recipes-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 30px 0 20px;
+}
+
+.saved-recipes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 25px;
+}
+
+.saved-recipes-grid .recipe-item {
+    width: 100%;
+    min-width: 0;
+}
+
+.saved-recipes-empty {
+    background: white;
+    padding: 60px 25px;
+    border-radius: 12px;
+    text-align: center;
+    margin-top: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.saved-recipes-empty-icon {
+    font-size: 64px;
+    color: #527F80;
+}
+
+.saved-recipes-empty h2 {
+    color: #263B3B;
+}
+
+.saved-recipes-empty p {
+    color: #647474;
+    margin-bottom: 25px;
+}
+
+@media (max-width: 768px) {
+    .recipe-details-header {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .recipe-details-image img,
+    .recipe-details-image .recipe-image-placeholder {
+        height: 280px;
+    }
+
+    .recipe-ingredient-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .recipe-details-section {
+        padding: 20px;
+    }
+
+    .recipe-match-summary span {
+        display: block;
+        float: none;
+        margin-top: 8px;
+    }
+
+    .saved-recipes-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 15px;
+    }
+
+    .saved-recipes-stat {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .recipe-details-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .recipe-details-actions button {
+        width: 100%;
+    }
+}
+
+.recipe-progress {
+    display: block;
+    width: 100%;
+    height: 8px;
+    appearance: none;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #DCE6DE;
+}
+
+.recipe-progress::-webkit-progress-bar {
+    background: #DCE6DE;
+    border-radius: 10px;
+}
+
+.recipe-progress::-webkit-progress-value {
+    background: #527F80;
+    border-radius: 10px;
+}
+
+.recipe-progress::-moz-progress-bar {
+    background: #527F80;
+    border-radius: 10px;
+}
+
+.recipe-match-summary .recipe-progress {
+    height: 12px;
+}
+
+.bulk-manual-container {
+    width: 90%;
+    max-width: 750px;
+    margin: 40px auto;
+}
+
+.bulk-manual-form {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.bulk-ingredient-card {
+    background: white;
+    border: 1px solid #9CCCCC;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+.bulk-ingredient-card[hidden] {
+    display: none !important;
+}
+
+.bulk-ingredient-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #E1EFDF;
+}
+
+.bulk-ingredient-header h3 {
+    margin: 0;
+    color: #527F80;
+}
+
+.bulk-manual-form .remove-ingredient-button {
+    width: auto;
+    padding: 8px 14px;
+    margin: 0;
+    background: #FBE8E8;
+    color: #9C3535;
+    border: 1px solid #E7B7B7;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.bulk-manual-form .remove-ingredient-button:hover {
+    background: #9C3535;
+    color: white;
+}
+
+.bulk-manual-form .remove-ingredient-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.bulk-ingredient-card label {
+    display: block;
+    color: #263B3B;
+    font-weight: bold;
+    margin: 15px 0 8px;
+}
+
+.bulk-ingredient-card input:not([type="checkbox"]),
+.bulk-ingredient-card select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #9CCCCC;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.bulk-quantity-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.bulk-manual-form .add-another-ingredient {
+    width: 100%;
+    padding: 15px;
+    background: transparent;
+    color: #527F80;
+    border: 2px dashed #527F80;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.bulk-manual-form .add-another-ingredient:hover {
+    background: #E1EFDF;
+}
+
+.bulk-manual-form .add-another-ingredient:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.bulk-ingredient-count {
+    text-align: center;
+    color: #527F80;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.bulk-manual-form .save-all-ingredients {
+    width: 100%;
+    background: #527F80;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.bulk-manual-form .save-all-ingredients:hover {
+    background: #263B3B;
+}
+
+.bulk-manual-form .errorlist {
+    color: #9C3535;
+    font-size: 13px;
+    padding-left: 20px;
+}
+
+@media (max-width: 600px) {
+    .bulk-ingredient-card {
+        padding: 15px;
+    }
+
+    .bulk-quantity-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+.grocery-container {
+    width: 92%;
+    max-width: 1150px;
+    margin: 40px auto;
+    color: #263B3B;
+}
+
+.grocery-heading {
+    margin-bottom: 25px;
+}
+
+.grocery-heading h1 {
+    color: #527F80;
+    margin-bottom: 8px;
+}
+
+.grocery-heading p {
+    margin: 0;
+    color: #657777;
+}
+
+.grocery-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.grocery-stat-card {
+    background: white;
+    border: 1px solid #9CCCCC;
+    border-radius: 10px;
+    padding: 25px;
+    text-align: center;
+}
+
+.grocery-stat-card h3 {
+    color: #527F80;
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+.grocery-stat-card span {
+    font-size: 32px;
+    font-weight: bold;
+    color: #263B3B;
+}
+
+.grocery-progress-section {
+    background: white;
+    border: 1px solid #9CCCCC;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.grocery-progress-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.grocery-progress-heading h3 {
+    margin: 0;
+    color: #527F80;
+}
+
+.grocery-progress-heading span {
+    font-weight: bold;
+    color: #527F80;
+}
+
+.grocery-progress {
+    width: 100%;
+    height: 14px;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    appearance: none;
+    background: #E1EFDF;
+}
+
+.grocery-progress::-webkit-progress-bar {
+    background: #E1EFDF;
+    border-radius: 10px;
+}
+
+.grocery-progress::-webkit-progress-value {
+    background: #527F80;
+    border-radius: 10px;
+}
+
+.grocery-progress::-moz-progress-bar {
+    background: #527F80;
+    border-radius: 10px;
+}
+
+.grocery-section {
+    background: white;
+    border: 1px solid #9CCCCC;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.grocery-section h2 {
+    color: #527F80;
+    margin: 0 0 20px;
+}
+
+.grocery-container .grocery-add-form {
+    display: block;
+    width: 100%;
+    margin: 0;
+}
+
+.grocery-entry-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr auto;
+    align-items: end;
+    gap: 15px;
+    background: #F5F9F5;
+    border: 1px solid #D6E5DF;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.grocery-entry-row[hidden] {
+    display: none !important;
+}
+
+.grocery-entry-field {
+    min-width: 0;
+}
+
+.grocery-entry-field label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.grocery-entry-field input,
+.grocery-entry-field select {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #9CCCCC;
+    border-radius: 6px;
+    padding: 11px;
+    background: white;
+    color: #263B3B;
+    font-size: 14px;
+}
+
+.grocery-container .grocery-primary-button,
+.grocery-container .grocery-secondary-button,
+.grocery-container .grocery-danger-button,
+.grocery-container .grocery-remove-row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: auto;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    margin: 0;
+}
+
+.grocery-container .grocery-primary-button {
+    background: #527F80;
+    color: white;
+    border: 1px solid #527F80;
+}
+
+.grocery-container .grocery-primary-button:hover {
+    background: #263B3B;
+}
+
+.grocery-container .grocery-secondary-button {
+    background: #E1EFDF;
+    color: #527F80;
+    border: 1px solid #9CCCCC;
+}
+
+.grocery-container .grocery-secondary-button:hover {
+    background: #9CCCCC;
+    color: #263B3B;
+}
+
+.grocery-container .grocery-danger-button,
+.grocery-container .grocery-remove-row {
+    background: #FBE8E8;
+    color: #9C3535;
+    border: 1px solid #E7B7B7;
+}
+
+.grocery-container .grocery-danger-button:hover,
+.grocery-container .grocery-remove-row:hover {
+    background: #9C3535;
+    color: white;
+}
+
+.grocery-container button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.grocery-add-actions {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.grocery-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.grocery-item-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px;
+    border: 1px solid #D6E5DF;
+    border-radius: 8px;
+    background: #FAFCFA;
+}
+
+.grocery-item-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.grocery-item-info h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    color: #263B3B;
+}
+
+.grocery-item-info p {
+    margin: 0;
+    color: #657777;
+    font-size: 14px;
+}
+
+.grocery-item-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.grocery-item-actions form {
+    margin: 0;
+    padding: 0;
+}
+
+.purchased-item-card {
+    background: #F0F7EF;
+}
+
+.grocery-transfer-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: #E1EFDF;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.grocery-select-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.grocery-container input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #527F80;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+#selected-purchased-count {
+    color: #527F80;
+    font-size: 14px;
+}
+
+#transfer-selected-button {
+    margin-left: auto;
+}
+
+.grocery-empty {
+    text-align: center;
+    padding: 25px;
+    color: #657777;
+    background: #F5F9F5;
+    border-radius: 8px;
+    margin: 0;
+}
+
+.grocery-container .errorlist {
+    color: #9C3535;
+    font-size: 13px;
+    padding-left: 20px;
+}
+
+@media (max-width: 850px) {
+    .grocery-entry-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .grocery-item-card {
+        flex-wrap: wrap;
+    }
+
+    .grocery-item-actions {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .grocery-container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .grocery-stats {
+        gap: 8px;
+    }
+
+    .grocery-stat-card {
+        padding: 15px 5px;
+    }
+
+    .grocery-stat-card h3 {
+        font-size: 12px;
+    }
+
+    .grocery-stat-card span {
+        font-size: 24px;
+    }
+
+    .grocery-section {
+        padding: 15px;
+    }
+
+    .grocery-entry-row {
+        grid-template-columns: 1fr;
+    }
+
+    .grocery-add-actions {
+        flex-direction: column;
+    }
+
+    .grocery-add-actions button {
+        width: 100%;
+    }
+
+    #transfer-selected-button {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+.receipt-camera-section {
+    margin: 24px 0;
+    padding: 20px;
+    border: 1px solid #9ccccc;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.receipt-camera-section h3 {
+    margin-bottom: 16px;
+}
+
+#receipt-camera,
+#receipt-preview {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    max-height: 500px;
+    object-fit: contain;
+    margin: 16px auto;
+    border-radius: 10px;
+}
+
+#receipt-camera[hidden],
+#receipt-preview[hidden],
+#receipt-processing-message[hidden] {
+    display: none;
+}
+
+.receipt-camera-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.receipt-camera-actions button {
+    background: #9ccccc;
+    color: #263b3b;
+    border: 1px solid #527f80;
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+.receipt-camera-actions button:hover:not(:disabled) {
+    background: #82b5b5;
+}
+
+.receipt-camera-actions button:disabled,
+.receipt-continue:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#camera-message,
+#receipt-processing-message {
+    margin-top: 14px;
+    color: #527f80;
+    font-size: 14px;
+}
+
+.receipt-review-summary {
+    background: #e2eeee;
+    border: 1px solid #9ccccc;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 20px 0;
+}
+
+.receipt-review-summary p {
+    margin: 8px 0 0;
+}
+
+.receipt-extracted-text {
+    background: #fff;
+    border: 1px solid #9ccccc;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.receipt-extracted-text summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #527f80;
+}
+
+.receipt-extracted-text pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 300px;
+    overflow-y: auto;
+    margin-top: 16px;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .receipt-camera-section {
+        padding: 12px;
+    }
+
+    .receipt-camera-actions button {
+        flex: 1 1 100%;
+    }
+}
+.barcode-manual-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    background: #f5f8f7;
+    border: 1px solid #d5e2df;
+    border-radius: 12px;
+}
+
+.barcode-manual-entry label {
+    font-weight: 600;
+    color: #355e60;
+}
+
+.barcode-manual-entry input,
+.barcode-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #c9d6d3;
+    border-radius: 8px;
+    font: inherit;
+    box-sizing: border-box;
+    background: white;
+}
+
+.barcode-manual-entry button {
+    width: 100%;
+    padding: 12px;
+    background: #527f80;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.barcode-manual-entry button:hover {
+    background: #40696a;
+}
+
+.barcode-form .cancel-button {
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+}
+
+#scan-status {
+    overflow-wrap: anywhere;
+}
+
+#scan-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#camera {
+    width: 100%;
+    max-width: 500px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.barcode-form .photo-preview {
+    max-width: 200px;
+    max-height: 200px;
+    object-fit: contain;
+    margin: 12px auto;
+    border-radius: 8px;
+}

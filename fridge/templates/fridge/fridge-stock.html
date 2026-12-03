@@ -1,61 +1,105 @@
+
 {% extends "base.html" %}
-{% comment %}Django version of fridge-stock.html{% endcomment %}
 
 {% block title %}Fridge Stock - Spence Space{% endblock %}
 
 {% block content %}
-        <div class="stock-container">
+<div class="stock-container">
+    <h2>View Fridge Stock</h2>
+    <p>View the ingredients currently stored in {{ fridge.name }}.</p>
 
-            <h2>View Fridge Stock</h2>
-
-            <p>View the ingredients currently stored in {{ fridge.name }}.</p>
-
-            {% if ingredients %}
-            <table class="stock-table">
-                <thead>
-                    <tr>
-                        <th>Ingredient</th>
-                        <th>Quantity</th>
-                        <th>Expiration Date</th>
-                        <th></th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    {% for ingredient in ingredients %}
-                    <tr>
-                        <td>
-                            {% if ingredient.picture %}
-                                <img src="{{ ingredient.picture }}" alt="" class="stock-photo">
-                            {% endif %}
-                            {{ ingredient.name }}
-                        </td>
-                        <td>{{ ingredient.quantity }}</td>
-                        <td {% if ingredient.is_expired %}class="expired"{% endif %}>
-                            {% if ingredient.expiration_date %}
-                                {{ ingredient.expiration_date|date:"m/d/Y" }}
-                                {% if ingredient.is_expired %}(expired){% endif %}
-                            {% else %}
-                                &mdash;
-                            {% endif %}
-                        </td>
-                        <td>
-                            <form method="post" action="{% url 'remove_ingredient' ingredient.id %}">
-                                {% csrf_token %}
-                                <button type="submit" class="remove-button">Remove</button>
-                            </form>
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-            {% else %}
-                <p class="empty-stock">This fridge is empty.</p>
-            {% endif %}
-
-            <a href="{% url 'add_ingredients' fridge.id %}" class="stock-button">
-                Add Ingredients
-            </a>
-
+    <div class="inventory-stats">
+        <div class="inventory-stat">
+            <span>Total Entries</span>
+            <strong>{{ total_items }}</strong>
         </div>
+        <div class="inventory-stat stat-expiring">
+            <span>Expiring Soon</span>
+            <strong>{{ expiring_count }}</strong>
+        </div>
+        <div class="inventory-stat stat-expired">
+            <span>Expired</span>
+            <strong>{{ expired_count }}</strong>
+        </div>
+    </div>
+
+    <form method="get" class="inventory-filter">
+        <input type="search" name="search" placeholder="Search ingredients..." value="{{ search }}" aria-label="Search ingredients">
+        <select name="sort" aria-label="Sort ingredients">
+            <option value="expiration" {% if sort == "expiration" %}selected{% endif %}>Expiration: Soonest</option>
+            <option value="expiration_desc" {% if sort == "expiration_desc" %}selected{% endif %}>Expiration: Latest</option>
+            <option value="name" {% if sort == "name" %}selected{% endif %}>Name: A-Z</option>
+            <option value="name_desc" {% if sort == "name_desc" %}selected{% endif %}>Name: Z-A</option>
+            <option value="quantity" {% if sort == "quantity" %}selected{% endif %}>Quantity: Low to High</option>
+            <option value="quantity_desc" {% if sort == "quantity_desc" %}selected{% endif %}>Quantity: High to Low</option>
+            <option value="newest" {% if sort == "newest" %}selected{% endif %}>Recently Added</option>
+        </select>
+        <button type="submit">Apply</button>
+        <a href="{% url 'fridge_stock' fridge.id %}" class="inventory-cancel">Reset</a>
+    </form>
+
+    {% if ingredients %}
+    <div class="inventory-table-wrapper">
+        <table class="stock-table">
+            <thead>
+                <tr>
+                    <th>Ingredient</th>
+                    <th>Quantity</th>
+                    <th>Expiration Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ingredient in ingredients %}
+                <tr>
+                    <td>
+                        {% if ingredient.picture %}
+                        <img src="{{ ingredient.picture }}" alt="{{ ingredient.name }}" class="stock-photo">
+                        {% endif %}
+                        {{ ingredient.name }}
+                    </td>
+                    <td>{{ ingredient.display_quantity }} {{ ingredient.get_unit_display }}</td>
+                    <td>
+                        {% if ingredient.expiration_date %}
+                        {{ ingredient.expiration_date|date:"m/d/Y" }}
+                        {% else %}
+                        &mdash;
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if ingredient.is_expired %}
+                        <span class="inventory-status status-expired">Expired</span>
+                        {% elif ingredient.is_expiring_soon %}
+                        <span class="inventory-status status-expiring">Expiring Soon</span>
+                        {% elif ingredient.expiration_date %}
+                        <span class="inventory-status status-fresh">Not Expired</span>
+                        {% else %}
+                        <span class="inventory-status status-unknown">No Date</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="inventory-actions">
+                            <a href="{% url 'use_ingredient' ingredient.id %}" class="inventory-action use-button">Use</a>
+                            <a href="{% url 'edit_ingredient' ingredient.id %}" class="inventory-action edit-button">Edit</a>
+                            <form method="post" action="{% url 'remove_ingredient' ingredient.id %}" onsubmit="return confirm('Remove this ingredient from the fridge?');">
+                                {% csrf_token %}
+                                <button type="submit" class="inventory-action remove-button">Remove</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% elif search %}
+    <p class="empty-stock">No ingredients match your search.</p>
+    {% else %}
+    <p class="empty-stock">This fridge is empty.</p>
+    {% endif %}
+
+    <a href="{% url 'add_ingredients' fridge.id %}" class="stock-button">Add Ingredients</a>
+    <a href="{% url 'fridge' fridge.id %}" class="inventory-cancel">Back to Fridge</a>
+</div>
 {% endblock %}

@@ -5,71 +5,85 @@ from django.urls import reverse
 from .models import Household, Profile
 
 
-class FridgePageTests(TestCase):
-    def test_dashboard_links_to_discover(self):
-        user = get_user_model().objects.create_user(
-            username="dashboard-user",
+class AccountTests(TestCase):
+    def setUp(self):
+        self.user = get_user_model().objects.create_user(
+            username="test-user",
+            email="test@example.com",
             password="test-password",
         )
-        household = Household.objects.create(name="Test Household", owner=user)
-        Profile.objects.create(user=user, household=household, role="owner")
-        self.client.force_login(user)
-
-        response = self.client.get(reverse("dashboard"))
-
-        self.assertContains(response, f'href="{reverse("discover")}"')
-        self.assertContains(response, "Discover Recipes")
-
-    def test_home_redirects_to_login(self):
-        response = self.client.get("/")
-
-        self.assertRedirects(response, reverse("login"))
-
-    def test_home_redirects_logged_in_users_to_login(self):
-        user = get_user_model().objects.create_user(
-            username="home-user",
-            password="test-password",
+        self.household = Household.objects.create(
+            name="Test Household",
+            owner=self.user,
         )
-        self.client.force_login(user)
-
-        response = self.client.get("/")
-
-        self.assertRedirects(response, reverse("login"))
-
-    def test_fridge_page_redirects_to_login_when_logged_out(self):
-        response = self.client.get(reverse("fridge"))
-
-        self.assertRedirects(
-            response,
-            f"{reverse('login')}?next={reverse('fridge')}",
-        )
-
-    def test_logged_in_user_can_open_fridge_page(self):
-        user = get_user_model().objects.create_user(
-            username="fridge-user",
-            password="test-password",
-        )
-        self.client.force_login(user)
-
-        response = self.client.get(reverse("fridge"))
-
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "My Refrigerators")
-
-    def test_login_returns_to_fridge_page_when_requested(self):
-        user = get_user_model().objects.create_user(
-            username="fridge-user",
-            password="test-password",
-        )
-
-        response = self.client.post(
-            reverse("login"),
-            {
-                "username": user.username,
-                "password": "test-password",
-                "next": reverse("fridge"),
+        Profile.objects.update_or_create(
+            user=self.user,
+            defaults={
+                "household": self.household,
+                "role": "owner",
             },
         )
 
-        self.assertRedirects(response, reverse("fridge"))
-        self.assertEqual(self.client.get(reverse("fridge")).status_code, 200)
+    def test_dashboard_links_to_discover(self):
+        self.client.force_login(self.user)
+        response = self.client.get(reverse("dashboard"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, f'href="{reverse("discover")}"')
+
+    def test_home_redirects_logged_out_users_to_login(self):
+        response = self.client.get(reverse("my_fridges"))
+        self.assertRedirects(
+            response,
+            f"{reverse('login')}?next={reverse('my_fridges')}",
+        )
+
+    def test_logged_in_user_can_open_refrigerators(self):
+        self.client.force_login(self.user)
+        response = self.client.get(reverse("my_fridges"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "My Refrigerators")
+
+    def test_login_with_username(self):
+        response = self.client.post(
+            reverse("login"),
+            {
+                "username": self.user.username,
+                "password": "test-password",
+            },
+        )
+        self.assertRedirects(response, reverse("my_fridges"))
+
+    def test_login_with_email(self):
+        response = self.client.post(
+            reverse("login"),
+            {
+                "username": self.user.email,
+                "password": "test-password",
+            },
+        )
+        self.assertRedirects(response, reverse("my_fridges"))
+
+    def test_invalid_password(self):
+        response = self.client.post(
+            reverse("login"),
+            {
+                "username": self.user.username,
+                "password": "incorrect-password",
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_user_without_household_redirects_to_setup(self):
+        user = get_user_model().objects.create_user(
+            username="no-household",
+            password="test-password",
+        )
+        self.client.force_login(user)
+        response = self.client.get(reverse("my_fridges"))
+        self.assertRedirects(response, reverse("household_setup"))
+
+    def test_logout(self):
+        self.client.force_login(self.user)
+        self.client.post(reverse("logout"))
+        self.assertNotIn("_auth_user_id", self.client.session)

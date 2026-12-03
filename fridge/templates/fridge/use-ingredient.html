@@ -1,0 +1,34 @@
+
+{% extends "base.html" %}
+
+{% block title %}Use Ingredient - Spence Space{% endblock %}
+
+{% block content %}
+<div class="manual-container">
+    <h2>Use Ingredient</h2>
+    <p>Enter how much {{ ingredient.name }} you used.</p>
+
+    {% if ingredient.picture %}
+    <img src="{{ ingredient.picture }}" alt="{{ ingredient.name }}" class="inventory-preview">
+    {% endif %}
+
+    <div class="inventory-available">
+        <span>Available Quantity</span>
+        <strong>{{ ingredient.display_quantity }} {{ ingredient.get_unit_display }}</strong>
+    </div>
+
+    <form class="manual-form" method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <label for="{{ form.quantity.id_for_label }}">Quantity Used ({{ ingredient.get_unit_display }})</label>
+        {{ form.quantity }}
+        {% for error in form.quantity.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+
+        <p class="inventory-note">Using the entire available quantity will automatically remove this ingredient from your fridge.</p>
+
+        <button type="submit">Confirm Usage</button>
+        <a href="{% url 'fridge_stock' fridge.id %}" class="inventory-cancel">Cancel</a>
+    </form>
+</div>
+{% endblock %}
