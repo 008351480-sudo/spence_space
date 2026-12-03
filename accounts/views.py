@@ -1,3 +1,4 @@
+from django.db import transaction
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView, LogoutView
@@ -17,6 +18,7 @@ class FridgeLogoutView(LogoutView):
     next_page = "login"
 
 
+@transaction.atomic
 def signup_view(request):
     """
     Creates a new User, then either:
