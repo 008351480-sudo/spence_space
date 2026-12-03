@@ -9,3 +9,4 @@ __pycache__/
 
 # Private settings (email password) - never commit this
 .env
+/media/

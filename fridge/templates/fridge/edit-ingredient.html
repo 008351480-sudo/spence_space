@@ -1,0 +1,43 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Ingredient - Spence Space{% endblock %}
+
+{% block content %}
+<div class="manual-container">
+    <h2>Edit Ingredient</h2>
+    <p>Update {{ ingredient.name }} in {{ fridge.name }}.</p>
+
+    {% if ingredient.picture %}
+    <img src="{{ ingredient.picture }}" alt="{{ ingredient.name }}" class="inventory-preview">
+    {% endif %}
+
+    <form class="manual-form" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <label for="{{ form.name.id_for_label }}">Ingredient Name</label>
+        {{ form.name }}
+        {% for error in form.name.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+
+        <label for="{{ form.quantity.id_for_label }}">Quantity</label>
+        {{ form.quantity }}
+        {% for error in form.quantity.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+
+        <label for="{{ form.unit.id_for_label }}">Measurement Unit</label>
+        {{ form.unit }}
+        {% for error in form.unit.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+
+        <label for="{{ form.expiration_date.id_for_label }}">Expiration Date (Optional)</label>
+        {{ form.expiration_date }}
+        {% for error in form.expiration_date.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+
+        <label for="{{ form.photo.id_for_label }}">Photo (Optional)</label>
+        {{ form.photo }}
+        {% for error in form.photo.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+
+        <button type="submit">Save Changes</button>
+        <a href="{% url 'fridge_stock' fridge.id %}" class="inventory-cancel">Cancel</a>
+    </form>
+</div>
+{% endblock %}

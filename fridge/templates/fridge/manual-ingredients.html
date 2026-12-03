@@ -1,63 +1,38 @@
+
 {% extends "base.html" %}
-{% comment %}Django version of manual-ingredients.html{% endcomment %}
 
 {% block title %}Add Ingredients Manually - Spence Space{% endblock %}
 
 {% block content %}
-        <div class="manual-container">
+<div class="manual-container">
+    <h2>Add Ingredients Manually</h2>
+    <p>Enter the ingredients you want to add to {{ fridge.name }}.</p>
+    <form class="manual-form" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
 
-            <h2>Add Ingredients Manually</h2>
+        <label for="ingredient-name">Ingredient Name</label>
+        <input type="text" id="ingredient-name" name="name" placeholder="e.g. Eggs" value="{{ form.name.value|default:'' }}" maxlength="200" required>
+        {% for error in form.name.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
 
-            <p>Enter the ingredients you want to add to {{ fridge.name }}.</p>
+        <label for="quantity">Quantity</label>
+        <input type="number" id="quantity" name="quantity" min="0.001" step="0.001" placeholder="e.g. 1.5" value="{{ form.quantity.value|default_if_none:'' }}" required>
+        {% for error in form.quantity.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
 
-            <form class="manual-form" method="post" enctype="multipart/form-data">
-                {% csrf_token %}
+        <label for="{{ form.unit.id_for_label }}">Measurement Unit</label>
+        {{ form.unit }}
+        {% for error in form.unit.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
 
-                <label for="ingredient-name">Ingredient Name</label>
-                <input
-                    type="text"
-                    id="ingredient-name"
-                    name="name"
-                    placeholder="e.g. Eggs"
-                    value="{{ form.name.value|default:'' }}"
-                    maxlength="200"
-                    required
-                >
-                {% for error in form.name.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        <label for="{{ form.expiration_date.id_for_label }}">Expiration Date (Optional)</label>
+        {{ form.expiration_date }}
+        {% for error in form.expiration_date.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
 
-                <label for="quantity">Quantity</label>
-                <input
-                    type="number"
-                    id="quantity"
-                    name="quantity"
-                    min="1"
-                    placeholder="e.g. 12"
-                    value="{{ form.quantity.value|default:'' }}"
-                    required
-                >
-                {% for error in form.quantity.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        <label for="photo">Photo (Optional)</label>
+        <input type="file" id="photo" name="photo" accept="image/*">
+        {% for error in form.photo.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
 
-                <label for="expiration">Expiration Date (Optional)</label>
-                <input
-                    type="date"
-                    id="expiration"
-                    name="expiration_date"
-                    value="{{ form.expiration_date.value|default:'' }}"
-                >
-                {% for error in form.expiration_date.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
-
-                <label for="photo">Photo (Optional)</label>
-                <input
-                    type="file"
-                    id="photo"
-                    name="photo"
-                    accept="image/*"
-                >
-                {% for error in form.photo.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
-
-                <button type="submit">Add Ingredients to Fridge</button>
-
-            </form>
-
-        </div>
+        <button type="submit">Add Ingredients to Fridge</button>
+        <a href="{% url 'add_ingredients' fridge.id %}" class="inventory-cancel">Cancel</a>
+    </form>
+</div>
 {% endblock %}
