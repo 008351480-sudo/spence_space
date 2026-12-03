@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 {% block title %}Family Members - Spence Space{% endblock %}
 {% block content %}
@@ -13,6 +14,12 @@
                 {% if member.user == request.user %}(You){% endif %}
             </span>
             <span class="member-role">{{ member.get_role_display }}</span>
+            {% if is_owner and member.role == "member" and member.user != request.user %}
+            <form method="post" action="{% url 'remove_member' member.id %}" onsubmit="return confirm('Are you sure you want to remove this member from your household?');">
+                {% csrf_token %}
+                <button type="submit" class="remove-member-button">Remove Member</button>
+            </form>
+            {% endif %}
         </li>
         {% endfor %}
     </ul>
@@ -22,7 +29,16 @@
         <p>Share this invite code with your family members.</p>
         <span class="invite-code" id="invite-code">{{ household.invite_code }}</span>
         <button type="button" onclick="copyInviteCode(this)">Copy Code</button>
-        <p class="form-hint">Select "Join an existing household" during registration and enter this code.</p>
+        <p class="form-hint">Select "Join an existing household" during registration or household setup and enter this code.</p>
+    </div>
+    {% else %}
+    <div class="leave-household-box">
+        <h3>Leave Household</h3>
+        <p>You will lose access to this household's refrigerators, ingredients, and grocery list.</p>
+        <form method="post" action="{% url 'leave_household' %}" onsubmit="return confirm('Are you sure you want to leave this household?');">
+            {% csrf_token %}
+            <button type="submit" class="leave-household-button">Leave Household</button>
+        </form>
     </div>
     {% endif %}
 </div>

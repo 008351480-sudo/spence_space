@@ -1,0 +1,55 @@
+
+{% extends "base.html" %}
+{% block title %}Household Setup - Spence Space{% endblock %}
+{% block nav %}{% endblock %}
+{% block account_links %}
+<div class="account-links">
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="account-link">Log Out</button>
+    </form>
+</div>
+{% endblock %}
+{% block content %}
+<div class="household-container">
+    <h2>Household Setup</h2>
+    <p>You are currently not part of a household.</p>
+    <p>Create a new household or join an existing one to continue using Spence Space.</p>
+    <form method="post" class="household-setup-form">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="household-options">
+            {{ form.household_action }}
+            {{ form.household_action.errors }}
+        </div>
+        <div id="create-household-fields">
+            <label for="{{ form.household_name.id_for_label }}">Household Name</label>
+            {{ form.household_name }}
+            {{ form.household_name.errors }}
+        </div>
+        <div id="join-household-fields">
+            <label for="{{ form.invite_code.id_for_label }}">Invite Code</label>
+            {{ form.invite_code }}
+            {{ form.invite_code.errors }}
+        </div>
+        <button type="submit">Continue</button>
+    </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const options = document.querySelectorAll('input[name="household_action"]');
+const createFields = document.getElementById("create-household-fields");
+const joinFields = document.getElementById("join-household-fields");
+function updateFields() {
+    const selected = document.querySelector('input[name="household_action"]:checked');
+    const action = selected ? selected.value : "create";
+    createFields.hidden = action !== "create";
+    joinFields.hidden = action !== "join";
+    createFields.querySelector("input").disabled = action !== "create";
+    joinFields.querySelector("input").disabled = action !== "join";
+}
+options.forEach(option => option.addEventListener("change", updateFields));
+updateFields();
+</script>
+{% endblock %}
