@@ -8,4 +8,5 @@ urlpatterns = [
     path("logout/", views.FridgeLogoutView.as_view(), name="logout"),
     path("signup/", views.signup_view, name="signup"),
     path("dashboard/", views.dashboard_view, name="dashboard"),
+    path("fridge.html", views.fridge_view, name="fridge"),
 ]

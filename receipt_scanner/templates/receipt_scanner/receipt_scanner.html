@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Spence Space - Receipt Scanner</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #F5F0D5;
+            color: #263B3B;
+            padding: 30px;
+        }
+
+        video, #preview {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 10px;
+            margin: 15px auto;
+        }
+
+        button {
+            background-color: #9CCCCC;
+            border: 1px solid #527F80;
+            border-radius: 6px;
+            padding: 12px 20px;
+            margin: 8px;
+            cursor: pointer;
+        }
+
+        #preview {
+            display: none;
+        }
+
+        #camera-message {
+            margin: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Spence Space Receipt Scanner</h1>
+    <p>Position your receipt in front of the camera.</p>
+
+    <video id="camera" autoplay playsinline></video>
+
+    <div>
+        <button id="start-camera">Start Camera</button>
+        <button id="capture" disabled>Capture Receipt</button>
+        <button id="stop-camera" disabled>Stop Camera</button>
+    </div>
+
+    <p id="camera-message"></p>
+    <!-- Django CSRF token for secure image submission -->
+<form id="csrf-form" hidden>
+    {% csrf_token %}
+</form>
+
+<!-- Display OCR results -->
+<section id="ocr-results">
+    <h2>Extracted Receipt Information</h2>
+
+    <h3>Recognized Text</h3>
+    <pre id="extracted-text"></pre>
+
+    <h3>Recognized Items</h3>
+    <ul id="extracted-items"></ul>
+</section>
+
+    <canvas id="canvas" hidden></canvas>
+    <img id="preview" alt="Captured receipt">
+
+    <script>
+        const video = document.getElementById("camera");
+        const canvas = document.getElementById("canvas");
+        const preview = document.getElementById("preview");
+        const message = document.getElementById("camera-message");
+
+        const startButton = document.getElementById("start-camera");
+        const captureButton = document.getElementById("capture");
+        const stopButton = document.getElementById("stop-camera");
+
+        let cameraStream = null;
+
+        // Start the browser camera
+        startButton.addEventListener("click", async () => {
+            try {
+                cameraStream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        facingMode: { ideal: "environment" }
+                    },
+                    audio: false
+                });
+
+                video.srcObject = cameraStream;
+
+                captureButton.disabled = false;
+                stopButton.disabled = false;
+
+                message.textContent = "Camera started. Position your receipt.";
+
+            } catch (error) {
+                message.textContent =
+                    "Unable to access camera. Check your browser permissions.";
+                console.error(error);
+            }
+        });
+
+        // Capture the receipt image and send it to Django for OCR processing
+        captureButton.addEventListener("click", async () => {
+            if (!cameraStream) return;
+
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+
+            const context = canvas.getContext("2d");
+            context.drawImage(video, 0, 0);
+
+            preview.src = canvas.toDataURL("image/jpeg");
+            preview.style.display = "block";
+
+            message.textContent = "Receipt captured. Processing...";
+
+            canvas.toBlob(async (blob) => {
+                if (!blob) {
+                    message.textContent = "Unable to capture image.";
+                    return;
+                }
+
+                const formData = new FormData();
+                formData.append("image", blob, "captured_receipt.jpg");
+
+                const csrfToken = document.querySelector(
+                    '#csrf-form input[name="csrfmiddlewaretoken"]'
+                ).value;
+
+                try {
+                    const response = await fetch(
+                        "{% url 'process_receipt' %}",
+                        {
+                            method: "POST",
+                            headers: {
+                                "X-CSRFToken": csrfToken
+                            },
+                            body: formData
+                        }
+                    );
+
+                    const result = await response.json();
+
+                    if (!response.ok) {
+                        message.textContent =
+                            result.error || "Receipt processing failed.";
+                        return;
+                    }
+
+                    document.getElementById("extracted-text").textContent =
+                        result.text || "No text found.";
+
+                    const itemList = document.getElementById("extracted-items");
+                    itemList.replaceChildren();
+
+                    result.items.forEach(item => {
+                        const listItem = document.createElement("li");
+
+                        listItem.textContent =
+                            `${item.name} - $${item.price}`;
+
+                        itemList.appendChild(listItem);
+                    });
+
+                    message.textContent =
+                        "Receipt processing completed!";
+
+                } catch (error) {
+                    console.error(error);
+                    message.textContent =
+                        "Unable to communicate with the server.";
+                }
+
+            }, "image/jpeg", 0.9);
+        });
+
+        // Stop the camera
+        stopButton.addEventListener("click", () => {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                cameraStream = null;
+            }
+
+            video.srcObject = null;
+            captureButton.disabled = true;
+            stopButton.disabled = true;
+
+            message.textContent = "Camera stopped.";
+        });
+    </script>
+</body>
+</html>
