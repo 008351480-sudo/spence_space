@@ -2,6 +2,7 @@
 from decimal import Decimal
 from django import forms
 from .models import Fridge, Ingredient
+from django.forms import formset_factory
 
 class FridgeForm(forms.ModelForm):
     class Meta:
@@ -86,3 +87,46 @@ class BarcodePhotoForm(forms.Form):
 
 class ReceiptForm(forms.Form):
     receipt = forms.ImageField()
+
+class ManualIngredientForm(IngredientForm):
+    unit = forms.ChoiceField(
+        choices=Ingredient.UNIT_CHOICES,
+        initial="pieces",
+    )
+
+    class Meta(IngredientForm.Meta):
+        fields = [
+            "name",
+            "quantity",
+            "unit",
+            "expiration_date",
+            "photo",
+        ]
+        widgets = {
+            "name": forms.TextInput(attrs={
+                "placeholder": "e.g. Eggs",
+                "maxlength": "200",
+            }),
+            "quantity": forms.NumberInput(attrs={
+                "min": "0.001",
+                "step": "0.001",
+                "placeholder": "e.g. 1.5",
+            }),
+            "expiration_date": forms.DateInput(
+                format="%Y-%m-%d",
+                attrs={"type": "date"},
+            ),
+            "photo": forms.ClearableFileInput(attrs={
+                "accept": "image/*",
+            }),
+        }
+
+ManualIngredientFormSet = formset_factory(
+    ManualIngredientForm,
+    extra=0,
+    min_num=1,
+    max_num=50,
+    validate_min=True,
+    validate_max=True,
+    can_delete=True,
+)

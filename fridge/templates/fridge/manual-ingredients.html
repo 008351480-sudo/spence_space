@@ -1,38 +1,187 @@
-
 {% extends "base.html" %}
 
 {% block title %}Add Ingredients Manually - Spence Space{% endblock %}
 
 {% block content %}
-<div class="manual-container">
+<div class="manual-container bulk-manual-container">
     <h2>Add Ingredients Manually</h2>
     <p>Enter the ingredients you want to add to {{ fridge.name }}.</p>
-    <form class="manual-form" method="post" enctype="multipart/form-data">
+
+    <form class="manual-form bulk-manual-form" method="post" enctype="multipart/form-data">
         {% csrf_token %}
-        {{ form.non_field_errors }}
+        {{ formset.management_form }}
+        {{ formset.non_form_errors }}
 
-        <label for="ingredient-name">Ingredient Name</label>
-        <input type="text" id="ingredient-name" name="name" placeholder="e.g. Eggs" value="{{ form.name.value|default:'' }}" maxlength="200" required>
-        {% for error in form.name.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        <div id="ingredient-forms">
+            {% for form in formset %}
+                <div class="bulk-ingredient-card" {% if form.DELETE.value %}hidden{% endif %}>
+                    <div class="bulk-ingredient-header">
+                        <h3 class="ingredient-number">Ingredient {{ forloop.counter }}</h3>
+                        <button type="button" class="remove-ingredient-button">Remove</button>
+                    </div>
 
-        <label for="quantity">Quantity</label>
-        <input type="number" id="quantity" name="quantity" min="0.001" step="0.001" placeholder="e.g. 1.5" value="{{ form.quantity.value|default_if_none:'' }}" required>
-        {% for error in form.quantity.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    <div hidden>{{ form.DELETE }}</div>
+                    {{ form.non_field_errors }}
 
-        <label for="{{ form.unit.id_for_label }}">Measurement Unit</label>
-        {{ form.unit }}
-        {% for error in form.unit.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    <label for="{{ form.name.id_for_label }}">Ingredient Name</label>
+                    {{ form.name }}
+                    {{ form.name.errors }}
 
-        <label for="{{ form.expiration_date.id_for_label }}">Expiration Date (Optional)</label>
-        {{ form.expiration_date }}
-        {% for error in form.expiration_date.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    <div class="bulk-quantity-row">
+                        <div>
+                            <label for="{{ form.quantity.id_for_label }}">Quantity</label>
+                            {{ form.quantity }}
+                            {{ form.quantity.errors }}
+                        </div>
 
-        <label for="photo">Photo (Optional)</label>
-        <input type="file" id="photo" name="photo" accept="image/*">
-        {% for error in form.photo.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                        <div>
+                            <label for="{{ form.unit.id_for_label }}">Measurement Unit</label>
+                            {{ form.unit }}
+                            {{ form.unit.errors }}
+                        </div>
+                    </div>
 
-        <button type="submit">Add Ingredients to Fridge</button>
+                    <label for="{{ form.expiration_date.id_for_label }}">Expiration Date (Optional)</label>
+                    {{ form.expiration_date }}
+                    {{ form.expiration_date.errors }}
+
+                    <label for="{{ form.photo.id_for_label }}">Photo (Optional)</label>
+                    {{ form.photo }}
+                    {{ form.photo.errors }}
+                </div>
+            {% endfor %}
+        </div>
+
+        <button type="button" id="add-ingredient-button" class="add-another-ingredient">
+            + Add Another Ingredient
+        </button>
+
+        <p id="ingredient-count" class="bulk-ingredient-count"></p>
+
+        <button type="submit" class="save-all-ingredients">
+            Save All Ingredients
+        </button>
+
         <a href="{% url 'add_ingredients' fridge.id %}" class="inventory-cancel">Cancel</a>
     </form>
 </div>
+
+<template id="empty-ingredient-form">
+    <div class="bulk-ingredient-card">
+        <div class="bulk-ingredient-header">
+            <h3 class="ingredient-number">Ingredient</h3>
+            <button type="button" class="remove-ingredient-button">Remove</button>
+        </div>
+
+        <div hidden>{{ formset.empty_form.DELETE }}</div>
+
+        <label for="{{ formset.empty_form.name.id_for_label }}">Ingredient Name</label>
+        {{ formset.empty_form.name }}
+
+        <div class="bulk-quantity-row">
+            <div>
+                <label for="{{ formset.empty_form.quantity.id_for_label }}">Quantity</label>
+                {{ formset.empty_form.quantity }}
+            </div>
+
+            <div>
+                <label for="{{ formset.empty_form.unit.id_for_label }}">Measurement Unit</label>
+                {{ formset.empty_form.unit }}
+            </div>
+        </div>
+
+        <label for="{{ formset.empty_form.expiration_date.id_for_label }}">Expiration Date (Optional)</label>
+        {{ formset.empty_form.expiration_date }}
+
+        <label for="{{ formset.empty_form.photo.id_for_label }}">Photo (Optional)</label>
+        {{ formset.empty_form.photo }}
+    </div>
+</template>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const container = document.getElementById("ingredient-forms");
+    const totalForms = document.getElementById("id_ingredients-TOTAL_FORMS");
+    const addButton = document.getElementById("add-ingredient-button");
+    const emptyForm = document.getElementById("empty-ingredient-form");
+    const ingredientCount = document.getElementById("ingredient-count");
+    const maxIngredients = 50;
+
+    function activeCards() {
+        return Array.from(container.querySelectorAll(".bulk-ingredient-card"))
+            .filter(card => !card.hidden);
+    }
+
+    function updateForms() {
+        const cards = activeCards();
+
+        cards.forEach((card, index) => {
+            card.querySelector(".ingredient-number").textContent = `Ingredient ${index + 1}`;
+            card.querySelector(".remove-ingredient-button").disabled = cards.length <= 1;
+
+            ["name", "quantity", "unit"].forEach(field => {
+                const input = card.querySelector(`[name$="-${field}"]`);
+                if (input) input.required = true;
+            });
+        });
+
+        ingredientCount.textContent = `${cards.length} ingredient(s) ready to add`;
+        addButton.disabled = cards.length >= maxIngredients;
+    }
+
+    function removeIngredient(card) {
+        if (activeCards().length <= 1) return;
+
+        card.querySelector('[name$="-DELETE"]').checked = true;
+
+        card.querySelectorAll("input, select, textarea").forEach(input => {
+            if (!input.name.endsWith("-DELETE")) {
+                input.required = false;
+                input.disabled = true;
+            }
+        });
+
+        card.hidden = true;
+        updateForms();
+    }
+
+    addButton.addEventListener("click", () => {
+        if (activeCards().length >= maxIngredients) return;
+
+        const deletedCard = container.querySelector(".bulk-ingredient-card[hidden]");
+
+        if (deletedCard) {
+            const index = deletedCard.querySelector('[name$="-DELETE"]').name.split("-")[1];
+            const html = emptyForm.innerHTML.replace(/__prefix__/g, index);
+            deletedCard.outerHTML = html;
+        } else {
+            const index = Number(totalForms.value);
+            const html = emptyForm.innerHTML.replace(/__prefix__/g, index);
+            container.insertAdjacentHTML("beforeend", html);
+            totalForms.value = index + 1;
+        }
+
+        updateForms();
+    });
+
+    container.addEventListener("click", event => {
+        const button = event.target.closest(".remove-ingredient-button");
+
+        if (button) {
+            removeIngredient(button.closest(".bulk-ingredient-card"));
+        }
+    });
+
+    container.querySelectorAll(".bulk-ingredient-card[hidden]").forEach(card => {
+        card.querySelectorAll("input, select, textarea").forEach(input => {
+            if (!input.name.endsWith("-DELETE")) {
+                input.required = false;
+                input.disabled = true;
+            }
+        });
+    });
+
+    updateForms();
+</script>
 {% endblock %}

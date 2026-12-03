@@ -1010,3 +1010,147 @@
 .recipe-match-summary .recipe-progress {
     height: 12px;
 }
+
+.bulk-manual-container {
+    width: 90%;
+    max-width: 750px;
+    margin: 40px auto;
+}
+
+.bulk-manual-form {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.bulk-ingredient-card {
+    background: white;
+    border: 1px solid #9CCCCC;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+.bulk-ingredient-card[hidden] {
+    display: none !important;
+}
+
+.bulk-ingredient-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #E1EFDF;
+}
+
+.bulk-ingredient-header h3 {
+    margin: 0;
+    color: #527F80;
+}
+
+.bulk-manual-form .remove-ingredient-button {
+    width: auto;
+    padding: 8px 14px;
+    margin: 0;
+    background: #FBE8E8;
+    color: #9C3535;
+    border: 1px solid #E7B7B7;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.bulk-manual-form .remove-ingredient-button:hover {
+    background: #9C3535;
+    color: white;
+}
+
+.bulk-manual-form .remove-ingredient-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.bulk-ingredient-card label {
+    display: block;
+    color: #263B3B;
+    font-weight: bold;
+    margin: 15px 0 8px;
+}
+
+.bulk-ingredient-card input:not([type="checkbox"]),
+.bulk-ingredient-card select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #9CCCCC;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.bulk-quantity-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.bulk-manual-form .add-another-ingredient {
+    width: 100%;
+    padding: 15px;
+    background: transparent;
+    color: #527F80;
+    border: 2px dashed #527F80;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.bulk-manual-form .add-another-ingredient:hover {
+    background: #E1EFDF;
+}
+
+.bulk-manual-form .add-another-ingredient:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.bulk-ingredient-count {
+    text-align: center;
+    color: #527F80;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.bulk-manual-form .save-all-ingredients {
+    width: 100%;
+    background: #527F80;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.bulk-manual-form .save-all-ingredients:hover {
+    background: #263B3B;
+}
+
+.bulk-manual-form .errorlist {
+    color: #9C3535;
+    font-size: 13px;
+    padding-left: 20px;
+}
+
+@media (max-width: 600px) {
+    .bulk-ingredient-card {
+        padding: 15px;
+    }
+
+    .bulk-quantity-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}

@@ -11,7 +11,7 @@ from django.utils import timezone
 from datetime import timedelta
 
 from .barcodes import lookup_product, read_barcode_from_image
-from .forms import BarcodePhotoForm, FridgeForm, IngredientForm, ReceiptForm, EditIngredientForm, UseIngredientForm
+from .forms import BarcodePhotoForm, FridgeForm, IngredientForm, ReceiptForm, EditIngredientForm, UseIngredientForm, ManualIngredientFormSet, ManualIngredientFormSet, ManualIngredientFormSet
 from .models import Fridge, Ingredient, SavedRecipe
 from grocery.models import GroceryItem
 
@@ -263,9 +263,50 @@ def save_ingredient(request, fridge, template):
 
 @login_required
 def manual_ingredients_view(request, fridge_id):
-    """manual-ingredients.html"""
-    return save_ingredient(request, get_fridge(request, fridge_id), "fridge/manual-ingredients.html")
+    fridge = get_fridge(request, fridge_id)
 
+    if request.method == "POST":
+        formset = ManualIngredientFormSet(
+            request.POST,
+            request.FILES,
+            prefix="ingredients",
+        )
+
+        if formset.is_valid():
+            added = 0
+
+            with transaction.atomic():
+                for form in formset:
+                    if not form.cleaned_data:
+                        continue
+
+                    if form.cleaned_data.get("DELETE"):
+                        continue
+
+                    ingredient = form.save(commit=False)
+                    ingredient.fridge = fridge
+                    ingredient.added_by = request.user
+                    ingredient.save()
+                    added += 1
+
+            messages.success(
+                request,
+                f"Added {added} ingredient(s) to {fridge.name}.",
+            )
+
+            return redirect("fridge_stock", fridge_id=fridge.id)
+
+    else:
+        formset = ManualIngredientFormSet(prefix="ingredients")
+
+    return render(
+        request,
+        "fridge/manual-ingredients.html",
+        {
+            "fridge": fridge,
+            "formset": formset,
+        },
+    )
 
 @login_required
 def scan_barcode_view(request, fridge_id):
