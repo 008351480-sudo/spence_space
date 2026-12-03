@@ -1,19 +1,28 @@
+import logging
+
 from django.shortcuts import render
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
+from django.contrib.auth.decorators import login_required
+from PIL import Image
+from pytesseract import TesseractNotFoundError
 
 from .ocr import process_receipt
 
+logger = logging.getLogger(__name__)
 
+
+@login_required
 def receipt_scanner(request):
-    """Displays the receipt scanner webpage."""
-    return render(request, "receipt_scanner/receipt_scanner.html")
+    return render(
+        request,
+        "receipt_scanner/receipt_scanner.html"
+    )
 
 
+@login_required
 @require_POST
 def process_receipt_view(request):
-    """Receives a captured receipt image and sends it to the OCR processor."""
-
     image_file = request.FILES.get("image")
 
     if not image_file:
@@ -22,20 +31,38 @@ def process_receipt_view(request):
             status=400
         )
 
-    if not image_file.content_type or not image_file.content_type.startswith("image/"):
+    if image_file.size > 10 * 1024 * 1024:
         return JsonResponse(
-            {"error": "The uploaded file must be an image."},
+            {"error": "The image must not exceed 10 MB."},
             status=400
         )
 
-    if image_file.size > 10 * 1024 * 1024:
+    try:
+        with Image.open(image_file) as image:
+            if image.width * image.height > 20000000:
+                return JsonResponse(
+                    {"error": "The image resolution is too large."},
+                    status=400
+                )
+
+            image.verify()
+
+        image_file.seek(0)
+
+    except Exception:
         return JsonResponse(
-            {"error": "The image must be smaller than 10 MB."},
+            {"error": "Please provide a valid receipt image."},
             status=400
         )
 
     try:
         result = process_receipt(image_file.read())
+
+    except TesseractNotFoundError:
+        return JsonResponse(
+            {"error": "The OCR engine is unavailable."},
+            status=503
+        )
 
     except ValueError as error:
         return JsonResponse(
@@ -44,8 +71,10 @@ def process_receipt_view(request):
         )
 
     except Exception:
+        logger.exception("Receipt processing failed.")
+
         return JsonResponse(
-            {"error": "Receipt processing failed. Check the Django server output."},
+            {"error": "Receipt processing failed. Please try again."},
             status=500
         )
 

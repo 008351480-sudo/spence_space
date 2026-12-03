@@ -86,7 +86,26 @@ class BarcodePhotoForm(forms.Form):
     barcode_photo = forms.ImageField()
 
 class ReceiptForm(forms.Form):
-    receipt = forms.ImageField()
+    receipt = forms.ImageField(
+        widget=forms.ClearableFileInput(attrs={
+            "accept": "image/*",
+        })
+    )
+
+    def clean_receipt(self):
+        receipt = self.cleaned_data["receipt"]
+
+        if receipt.size > 10 * 1024 * 1024:
+            raise forms.ValidationError(
+                "The receipt image must not exceed 10 MB."
+            )
+
+        if receipt.image.width * receipt.image.height > 20000000:
+            raise forms.ValidationError(
+                "The receipt image resolution is too large."
+            )
+
+        return receipt
 
 class ManualIngredientForm(IngredientForm):
     unit = forms.ChoiceField(

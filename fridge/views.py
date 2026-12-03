@@ -1,3 +1,5 @@
+import logging
+from pytesseract import TesseractNotFoundError
 from django.http import HttpResponseForbidden
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -11,7 +13,16 @@ from django.utils import timezone
 from datetime import timedelta
 
 from .barcodes import lookup_product, read_barcode_from_image
-from .forms import BarcodePhotoForm, FridgeForm, IngredientForm, ReceiptForm, EditIngredientForm, UseIngredientForm, ManualIngredientFormSet, ManualIngredientFormSet, ManualIngredientFormSet
+from .forms import (
+    BarcodePhotoForm,
+    FridgeForm,
+    IngredientForm,
+    ReceiptForm,
+    EditIngredientForm,
+    UseIngredientForm,
+    ManualIngredientFormSet,
+)
+from receipt_scanner.ocr import process_receipt
 from .models import Fridge, Ingredient, SavedRecipe
 from grocery.models import GroceryItem
 
@@ -20,6 +31,8 @@ from .recipes import ALL_RECIPES, FEATURED_RECIPES, get_recipe, has_ingredient, 
 
 def get_household(request):
     return request.user.profile.household
+
+logger = logging.getLogger(__name__)
 
 
 def get_fridge(request, fridge_id):
@@ -343,50 +356,169 @@ def lookup_barcode_view(request, barcode):
 
 @login_required
 def scan_receipt_view(request, fridge_id):
-    """scan-receipt.html - step 1, upload the receipt picture."""
     fridge = get_fridge(request, fridge_id)
 
     if request.method == "POST":
         form = ReceiptForm(request.POST, request.FILES)
-        if form.is_valid():
-            # Reading the items off the receipt isn't built yet,
-            # so for now the next page lets you type them in.
-            return redirect("verify_receipt", fridge_id=fridge.id)
-        messages.error(request, "Please choose a picture of your receipt.")
 
-    return render(request, "fridge/scan-receipt.html", {"fridge": fridge})
+        if form.is_valid():
+            receipt = form.cleaned_data["receipt"]
+
+            try:
+                receipt.seek(0)
+                result = process_receipt(receipt.read())
+
+            except TesseractNotFoundError:
+                messages.error(
+                    request,
+                    "The OCR engine is unavailable."
+                )
+
+            except ValueError as error:
+                messages.error(request, str(error))
+
+            except Exception:
+                logger.exception("Receipt processing failed.")
+                messages.error(
+                    request,
+                    "Unable to process the receipt. Please try again."
+                )
+
+            else:
+                items = result.get("items", [])
+
+                if len(items) > 50:
+                    messages.warning(
+                        request,
+                        "Only the first 50 recognized items are displayed."
+                    )
+
+                initial = [
+                    {
+                        "name": item["name"],
+                        "quantity": item.get("quantity", "1"),
+                        "unit": item.get("unit", "pieces"),
+                    }
+                    for item in items[:50]
+                ]
+
+                request.session[f"receipt_items_{fridge.id}"] = initial
+                request.session[f"receipt_text_{fridge.id}"] = (
+                    result.get("text", "")[:20000]
+                )
+
+                if not initial:
+                    messages.warning(
+                        request,
+                        "No ingredients were recognized. "
+                        "You can enter them manually."
+                    )
+                else:
+                    messages.success(
+                        request,
+                        f"Recognized {len(initial)} possible ingredient(s). "
+                        "Review them before saving."
+                    )
+
+                return redirect(
+                    "verify_receipt",
+                    fridge_id=fridge.id
+                )
+
+        else:
+            messages.error(
+                request,
+                "Please upload a valid receipt image."
+            )
+
+    else:
+        form = ReceiptForm()
+
+    return render(
+        request,
+        "fridge/scan-receipt.html",
+        {
+            "fridge": fridge,
+            "form": form,
+        }
+    )
 
 
 @login_required
 def verify_receipt_view(request, fridge_id):
-    """verify-receipt.html - step 2, check the items and add them all at once."""
     fridge = get_fridge(request, fridge_id)
 
+    items_key = f"receipt_items_{fridge.id}"
+    text_key = f"receipt_text_{fridge.id}"
+
+    if items_key not in request.session:
+        messages.info(
+            request,
+            "Upload or capture a receipt first."
+        )
+        return redirect(
+            "scan_receipt",
+            fridge_id=fridge.id
+        )
+
+    initial = request.session.get(items_key, [])
+    receipt_text = request.session.get(text_key, "")
+
     if request.method == "POST":
-        names = request.POST.getlist("ingredient[]")
-        quantities = request.POST.getlist("quantity[]")
-        expirations = request.POST.getlist("expiration[]")
+        formset = ManualIngredientFormSet(
+            request.POST,
+            request.FILES,
+            initial=initial,
+            prefix="ingredients"
+        )
 
-        added = 0
-        for name, quantity, expiration in zip(names, quantities, expirations):
-            name = name.strip()
-            if not name:
-                continue
-            form = IngredientForm({"name": name, "quantity": quantity or 1, "expiration_date": expiration})
-            if form.is_valid():
-                ingredient = form.save(commit=False)
-                ingredient.fridge = fridge
-                ingredient.added_by = request.user
-                ingredient.save()
-                added += 1
+        for form in formset:
+            form.empty_permitted = False
 
-        if added:
-            messages.success(request, f"Added {added} ingredient(s) to {fridge.name}.")
-            return redirect("fridge_stock", fridge_id=fridge.id)
-        messages.error(request, "Type in at least one ingredient.")
+        if formset.is_valid():
+            added = 0
 
-    return render(request, "fridge/verify-receipt.html", {"fridge": fridge, "rows": range(5)})
+            with transaction.atomic():
+                for form in formset:
+                    if form.cleaned_data.get("DELETE"):
+                        continue
 
+                    ingredient = form.save(commit=False)
+                    ingredient.fridge = fridge
+                    ingredient.added_by = request.user
+                    ingredient.save()
+
+                    added += 1
+
+            request.session.pop(items_key, None)
+            request.session.pop(text_key, None)
+
+            messages.success(
+                request,
+                f"Added {added} ingredient(s) to {fridge.name}."
+            )
+
+            return redirect(
+                "fridge_stock",
+                fridge_id=fridge.id
+            )
+
+    else:
+        formset = ManualIngredientFormSet(
+            initial=initial,
+            prefix="ingredients"
+        )
+
+    return render(
+        request,
+        "fridge/verify-receipt.html",
+        {
+            "fridge": fridge,
+            "formset": formset,
+            "receipt_text": receipt_text,
+            "recognized_count": len(initial),
+        }
+    )
 
 # ---------- Recipes ----------
 

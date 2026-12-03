@@ -1535,3 +1535,110 @@
         margin-left: 0;
     }
 }
+.receipt-camera-section {
+    margin: 24px 0;
+    padding: 20px;
+    border: 1px solid #9ccccc;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.receipt-camera-section h3 {
+    margin-bottom: 16px;
+}
+
+#receipt-camera,
+#receipt-preview {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    max-height: 500px;
+    object-fit: contain;
+    margin: 16px auto;
+    border-radius: 10px;
+}
+
+#receipt-camera[hidden],
+#receipt-preview[hidden],
+#receipt-processing-message[hidden] {
+    display: none;
+}
+
+.receipt-camera-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.receipt-camera-actions button {
+    background: #9ccccc;
+    color: #263b3b;
+    border: 1px solid #527f80;
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+.receipt-camera-actions button:hover:not(:disabled) {
+    background: #82b5b5;
+}
+
+.receipt-camera-actions button:disabled,
+.receipt-continue:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#camera-message,
+#receipt-processing-message {
+    margin-top: 14px;
+    color: #527f80;
+    font-size: 14px;
+}
+
+.receipt-review-summary {
+    background: #e2eeee;
+    border: 1px solid #9ccccc;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 20px 0;
+}
+
+.receipt-review-summary p {
+    margin: 8px 0 0;
+}
+
+.receipt-extracted-text {
+    background: #fff;
+    border: 1px solid #9ccccc;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.receipt-extracted-text summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #527f80;
+}
+
+.receipt-extracted-text pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 300px;
+    overflow-y: auto;
+    margin-top: 16px;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .receipt-camera-section {
+        padding: 12px;
+    }
+
+    .receipt-camera-actions button {
+        flex: 1 1 100%;
+    }
+}
